@@ -54,8 +54,6 @@ export const PROJECT_TECHNOLOGY_STACKS: Record<
   csipro: [
     defineTechnology("React", FaReact),
     defineTechnology("Tailwind CSS", SiTailwindcss),
-    defineTechnology("Vite", SiVite),
-    defineTechnology("React Router", SiReactrouter),
     defineTechnology("TypeScript", SiTypescript),
     defineTechnology("Node.js", FaNodeJs),
     defineTechnology("Payload CMS", SiPayloadcms),

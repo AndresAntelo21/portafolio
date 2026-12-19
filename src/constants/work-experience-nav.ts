@@ -8,7 +8,7 @@ export type WorkExperienceNavItem = {
 export const WORK_EXPERIENCE_NAV_ITEMS: WorkExperienceNavItem[] = [
   { to: "/csipro", label: "CSI PRO" },
   { to: "/legrafica", label: "Legrafica" },
-  { to: "/unison", label: "Universidad de Sonora" },
+  { to: "/unison", label: "University of Sonora" },
   { to: "/telsoluciones", label: "TelSoluciones" },
   { to: "/vincco", label: "Vincco" },
 ];

@@ -47,7 +47,7 @@ export const CbCWeb = () => {
       {...CBC_ACCENT}
     >
       <ProjectDetailSection
-        title="Descripción del Proyecto"
+        title="Project Description"
         accentClassName={CBC_ACCENT.accentTextClassName}
       >
         <p>
@@ -95,7 +95,7 @@ export const CbCWeb = () => {
       </ProjectDetailSection>
 
       <ProjectDetailSection
-        title="¿Cómo funciona?"
+        title="How does it work?"
         accentClassName={CBC_ACCENT.accentTextClassName}
       >
         <p>

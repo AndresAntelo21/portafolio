@@ -26,7 +26,7 @@ export const RevoltWeb = () => {
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <img
             src="/projects/revolt/revolt-logo.svg"
-            alt="Logo de Revolt"
+            alt="Revolt logo"
             className="w-50"
           />
           <p className="font-poppins text-revolt/80 text-sm tracking-[0.24em] uppercase">

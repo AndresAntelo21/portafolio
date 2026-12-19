@@ -99,16 +99,13 @@ export const CsiproWeb = () => {
           user experience.
         </p>
         <p>
-          The <strong>frontend</strong> was developed with{" "}
-          <strong>React and TypeScript</strong>, providing a scalable and robust
-          structure. <strong>React Router</strong> is used to manage navigation
-          between sections without reloading the page.
+          The site uses <strong>Next.js</strong> for routing and{" "}
+          <strong>React</strong> and <strong>TypeScript</strong> to build the
+          interface. <strong>Tailwind CSS</strong> provides responsive styling.
         </p>
         <p>
-          For the interface and styles, <strong>Tailwind CSS</strong> is used,
-          achieving a clean and adaptable design. The project runs with{" "}
-          <strong>Vite</strong>, a powerful tool that improves performance and
-          speeds up development.
+          The team uses <strong>Payload CMS</strong> to manage the site's
+          content.
         </p>
         <p>
           With this tech stack, <strong>CSI PRO REBOOT</strong> not only informs

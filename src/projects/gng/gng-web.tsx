@@ -26,7 +26,7 @@ export const GnGWeb = () => {
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <img
             src="/projects/gng/gng-logo.svg"
-            alt="Logo de Glam N Glow by Ale Murillo"
+            alt="Glam N Glow by Ale Murillo logo"
             className="w-full max-w-md"
           />
           <p className="font-poppins text-sm tracking-[0.24em] text-gng/80 uppercase">
@@ -48,18 +48,16 @@ export const GnGWeb = () => {
         accentClassName={GNG_ACCENT.accentTextClassName}
       >
         <p>
-          <strong>Glam N Glow by Ale Murillo</strong> es un exclusivo{" "}
-          <strong>estudio de belleza</strong> dedicado a realzar la esencia y
-          unicidad de cada persona mediante servicios personalizados. Con un
-          enfoque en <strong>profesionalismo</strong>, <strong>innovación</strong>{" "}
-          y <strong>calidad</strong>, el estudio ofrece una experiencia única que
-          resalta la belleza natural, permitiendo a cada cliente mostrar su
-          estilo y confianza.
+          <strong>Glam N Glow by Ale Murillo</strong> is a boutique{" "}
+          <strong>beauty studio</strong> offering personalized services that
+          highlight each client's individuality. The studio combines{" "}
+          <strong>professionalism</strong>, <strong>innovation</strong>, and{" "}
+          <strong>quality</strong> to enhance each client's natural beauty and
+          help them express their style with confidence.
         </p>
         <p>
-          Desde maquillaje profesional y tratamientos faciales hasta peinados y
-          cuidado capilar, <strong>Glam N Glow</strong> es el destino ideal para
-          quienes buscan servicios de belleza de primera categoría.
+          <strong>Glam N Glow</strong> offers a range of premium beauty services,
+          from professional makeup and facials to hairstyling and hair care.
         </p>
       </ProjectDetailSection>
 
