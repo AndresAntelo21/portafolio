@@ -1,60 +1,62 @@
-import { SiGithub } from "react-icons/si";
+import { SiFrontendmentor, SiGithub } from "react-icons/si";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
-const COVER_SRC = "/hobbies-projects/frontend-mentor/age-calculator.png";
+const base = "/hobbies-projects/frontend-mentor/age-calculator";
+const states = [
+  { name: "result", alt: "Age calculated in years, months, and days" },
+  { name: "empty", alt: "Empty birth date form" },
+  { name: "invalid", alt: "Validation error for April 31" },
+];
 
 export const ageCalculatorAppHobby: HobbyItem = {
   id: "age-calculator-app",
-  title: "Age calculator app",
+  title: "Age Calculator App",
   category: "Frontend Mentor",
   level: "junior",
   cardDescription:
-    "Build an age calculator from the Frontend Mentor design: validate day, month, and year, handle edge cases, and show years, months, and days in a responsive, accessible layout.",
+    "Enter a birth date to see your age in years, months, and days. The calculator checks for missing fields, impossible dates, and future birthdays.",
   detailDescription: (
-    <>
-      <p>
-        Your challenge is to build out this age calculator app and get it looking
-        as close to the design as possible.
-      </p>
-      <p>
-        You can use any tools you like to help you complete the challenge. If you
-        have something you would like to practice, feel free to give it a go.
-      </p>
-      <p>
-        Download the project and read the <strong>README.md</strong> file for more
-        details about the challenge and how to get set up.
-      </p>
-    </>
+    <p>
+      I built this Frontend Mentor challenge with React and TypeScript. The
+      trickiest part was counting full months when a birthday falls on the 29th,
+      30th, or 31st. For shorter months, the calculator uses the last day of the
+      month before counting the remaining days.
+    </p>
   ),
   features: [
-    "View an age in years, months, and days after submitting a valid date through the form.",
-    "Receive validation errors if any field is empty when the form is submitted.",
-    "Receive validation errors if the day number is not between 1 and 31.",
-    "Receive validation errors if the month number is not between 1 and 12.",
-    "Receive validation errors if the date is in the future.",
-    "Receive validation errors if the date is invalid (for example 31/04/1991 when April has 30 days).",
-    "View the optimal layout for the interface depending on the device screen size.",
-    "See hover and focus states for all interactive elements on the page.",
-    "Bonus: see the age numbers animate to their final value when the form is submitted.",
+    "Calculate age in calendar years, months, and days.",
+    "Handle leap years and months of different lengths.",
+    "Show validation messages next to the relevant date fields.",
+    "Announce results and errors to screen readers.",
+    "Adapt the form and results to desktop and mobile screens.",
   ],
-  coverSrc: COVER_SRC,
-  coverAlt: "Age calculator app preview",
+  coverSrc: base + "/cover.webp",
+  coverAlt: "Age calculator showing 28 years, 8 months, and 8 days",
+  gallery: [
+    ...states.map(({ name, alt }) => [
+      { src: base + "/" + name + ".webp", alt },
+    ]),
+    states.map(({ name, alt }) => ({
+      src: base + "/mobile-" + name + ".webp",
+      alt: "Mobile: " + alt,
+    })),
+  ],
   technologyStackId: "age-calculator-app",
-  period: "May 14 - Present",
+  period: "Dec 20, 2026",
   links: [
     {
-      href: "https://www.figma.com/",
-      label: "Figma",
-      iconSrc: "/tools/figma.svg",
+      href: "https://age-calculator-app-two-tau.vercel.app/",
+      label: "Visit site",
     },
     {
-      href: "https://github.com/your-username/age-calculator-app",
+      href: "https://www.frontendmentor.io/solutions/age-calculator-with-react-typescript-and-tailwind-css-FEC_wJbFv4",
+      label: "Frontend Mentor",
+      icon: <SiFrontendmentor />,
+    },
+    {
+      href: "https://github.com/AndresAntelo21/age-calculator-app",
       label: "GitHub",
       icon: <SiGithub />,
-    },
-    {
-      href: "https://your-deploy-url.example.com",
-      label: "Visit site",
     },
   ],
 };

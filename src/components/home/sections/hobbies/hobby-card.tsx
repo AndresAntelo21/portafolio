@@ -25,7 +25,7 @@ export const HobbyCard = ({
     <ProjectCard
       to={`/hobbies/${id}`}
       previewAriaLabel={`View frontend challenge ${title}`}
-      fullCover
+      fullCover={id === "browser-extensions-manager-ui"}
       coverSrc={coverSrc}
       coverAlt={coverAlt}
       category={category}

@@ -1,9 +1,13 @@
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
+import { ageCalculatorAppHobby } from "@/constants/hobbies/projects/age-calculator-app";
 import { browserExtensionsHobby } from "@/constants/hobbies/projects/browser-extensions-manager-ui";
 
 export type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
-export const HOBBY_ITEMS: HobbyItem[] = [browserExtensionsHobby];
+export const HOBBY_ITEMS: HobbyItem[] = [
+  ageCalculatorAppHobby,
+  browserExtensionsHobby,
+];
 
 export function getHobbyById(hobbyId: string | undefined) {
   return HOBBY_ITEMS.find((hobby) => hobby.id === hobbyId);
