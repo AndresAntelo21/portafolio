@@ -1,3 +1,4 @@
+import { ScreenshotGallery } from "./screenshot-gallery";
 import { useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { HobbyLevelBadge } from "@/components/home/sections/hobbies/hobby-level-badge";
@@ -33,9 +34,13 @@ export const HobbyDetailPage = () => {
   return (
     <ProjectDetailLayout
       carousel={
-        <ProjectImageCarousel
-          slides={[{ src: hobby.coverSrc, alt: hobby.coverAlt }]}
-        />
+        hobby.gallery?.length ? (
+          <ScreenshotGallery slides={hobby.gallery} />
+        ) : (
+          <ProjectImageCarousel
+            slides={[{ src: hobby.coverSrc, alt: hobby.coverAlt }]}
+          />
+        )
       }
       header={
         <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">

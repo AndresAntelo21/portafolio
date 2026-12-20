@@ -24,7 +24,8 @@ export const HobbyCard = ({
   const cardBody = (
     <ProjectCard
       to={`/hobbies/${id}`}
-      previewAriaLabel={`View hobby project ${title}`}
+      previewAriaLabel={`View frontend challenge ${title}`}
+      fullCover
       coverSrc={coverSrc}
       coverAlt={coverAlt}
       category={category}
@@ -33,7 +34,7 @@ export const HobbyCard = ({
       title={<span className="font-poppins text-xl font-bold">{title}</span>}
       description={cardDescription}
       technologies={<HobbyTechnologyCardRow stackId={technologyStackId} />}
-      technologiesAriaLabel="Technologies used in this hobby project"
+      technologiesAriaLabel="Technologies used in this frontend challenge"
       previewFocusRingClassName="focus-visible:ring-blue-primary"
       className="h-full"
     />

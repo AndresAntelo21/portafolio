@@ -4,6 +4,7 @@ import { SiTailwindcss, SiTypescript, SiVite } from "react-icons/si";
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "browser-extensions-manager-ui"
   | "url-shortening-api-landing"
   | "age-calculator-app";
 
@@ -26,6 +27,12 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "browser-extensions-manager-ui": [
+    defineTechnology("React", FaReact),
+    defineTechnology("TypeScript", SiTypescript),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
+    defineTechnology("Vite", SiVite),
+  ],
   "url-shortening-api-landing": [
     defineTechnology("React", FaReact),
     defineTechnology("TypeScript", SiTypescript),

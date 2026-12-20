@@ -102,9 +102,9 @@ const Certificados = lazy(() =>
     default: m.Certificados,
   })),
 );
-const Hobbies = lazy(() =>
+const SideProjects = lazy(() =>
   import("@/components/home/sections/hobbies/hobbies").then((m) => ({
-    default: m.Hobbies,
+    default: m.SideProjects,
   })),
 );
 const HobbyDetailPage = lazy(() =>
@@ -152,9 +152,9 @@ const ROUTE_META: Record<string, RouteMeta> = {
       "Certifications in UX/UI design, data analytics, and cybersecurity from Udemy and Google.",
   },
   "/hobbies": {
-    title: "Hobbies | Andrés Antelo Portfolio",
+    title: "Frontend Challenges | Andrés Antelo Portfolio",
     description:
-      "Personal projects and side experiments outside client work, from creative coding to prototyping.",
+      "Frontend Mentor challenges built with React, TypeScript and Tailwind CSS.",
   },
   "/csipro-web": {
     title: "CSI PRO REBOOT | Andrés Antelo Portfolio",
@@ -360,7 +360,7 @@ export default function App() {
             <Route path="/work-experience" element={<WorkExperience />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/certificados" element={<Certificados />} />
-            <Route path="/hobbies" element={<Hobbies />} />
+            <Route path="/hobbies" element={<SideProjects />} />
             <Route path="/hobbies/:hobbyId" element={<HobbyDetailPage />} />
             {/* Projects */}
             <Route path="/csipro-web" element={<CsiproWeb />} />

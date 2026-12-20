@@ -3,10 +3,10 @@ import { useLocation } from "react-router-dom";
 import { SectionPagination } from "@/components/ui/section-pagination";
 import { HOBBY_ITEMS } from "@/constants/hobbies";
 import { usePaginatedPageSize } from "@/hooks/use-paginated-page-size";
-import { HobbiesCarousel } from "./hobbies-carousel";
+import { SideProjectsCarousel } from "./hobbies-carousel";
 import { HobbyCard } from "./hobby-card";
 
-export const Hobbies = () => {
+export const SideProjects = () => {
   const location = useLocation();
   const isStandalonePage = location.pathname === "/hobbies";
   const SectionHeading = isStandalonePage ? "h1" : "h2";
@@ -18,7 +18,7 @@ export const Hobbies = () => {
 
   const totalPages = Math.max(1, Math.ceil(HOBBY_ITEMS.length / pageSize));
 
-  const visibleHobbies = useMemo(() => {
+  const visibleSideProjects = useMemo(() => {
     const start = (page - 1) * pageSize;
     return HOBBY_ITEMS.slice(start, start + pageSize);
   }, [page, pageSize]);
@@ -46,34 +46,31 @@ export const Hobbies = () => {
     <div className="font-poppins relative z-10 flex flex-col gap-5 py-10 lg:gap-8">
       <div className="flex flex-col gap-2">
         <SectionHeading className="relative z-10 text-left text-3xl font-bold">
-          MY <span className="text-blue-primary">HOBBIES</span>
+          FRONTEND <span className="text-blue-primary">CHALLENGES</span>
         </SectionHeading>
-        <p className="max-w-3xl text-sm text-zinc-400 sm:text-base">
-          Personal projects and side experiments built outside client work.
-        </p>
       </div>
 
       <div
         ref={cardsTopRef}
         className="scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] lg:scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]"
       >
-        {isStandalonePage ? (
+        {isStandalonePage || HOBBY_ITEMS.length === 1 ? (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
-            {visibleHobbies.map((hobby, index) => (
+            {visibleSideProjects.map((hobby, index) => (
               <HobbyCard key={hobby.id} {...hobby} animationIndex={index} />
             ))}
           </div>
         ) : (
-          <HobbiesCarousel items={HOBBY_ITEMS} />
+          <SideProjectsCarousel items={HOBBY_ITEMS} />
         )}
       </div>
 
-      {isStandalonePage && (
+      {isStandalonePage && totalPages > 1 && (
         <SectionPagination
           page={page}
           totalPages={totalPages}
           onPageChange={handlePageChange}
-          ariaLabel="Hobbies pagination"
+          ariaLabel="Frontend challenges pagination"
         />
       )}
     </div>

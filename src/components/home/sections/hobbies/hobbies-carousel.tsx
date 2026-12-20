@@ -2,16 +2,16 @@ import type { HobbyItem } from "@/constants/hobbies";
 import { HomeSectionCarousel } from "@/components/home/sections/shared/home-section-carousel";
 import { HobbyCard } from "./hobby-card";
 
-type HobbiesCarouselProps = {
+type SideProjectsCarouselProps = {
   items: HobbyItem[];
 };
 
-export const HobbiesCarousel = ({ items }: HobbiesCarouselProps) => (
+export const SideProjectsCarousel = ({ items }: SideProjectsCarouselProps) => (
   <HomeSectionCarousel
     items={items}
-    ariaLabel="Hobbies carousel"
+    ariaLabel="Frontend challenges carousel"
     getSlideAriaLabel={(hobby, index) =>
-      `Go to hobby ${index + 1}: ${hobby.title}`
+      `Go to side project ${index + 1}: ${hobby.title}`
     }
     renderSlide={(hobby) => <HobbyCard {...hobby} animated={false} />}
   />
