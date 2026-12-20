@@ -1,9 +1,15 @@
 import type { IconType } from "react-icons";
 import { FaReact } from "react-icons/fa";
-import { SiTailwindcss, SiTypescript, SiVite } from "react-icons/si";
+import {
+  SiReactrouter,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
+} from "react-icons/si";
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "tech-conference-site"
   | "browser-extensions-manager-ui"
   | "url-shortening-api-landing"
   | "age-calculator-app";
@@ -27,6 +33,13 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "tech-conference-site": [
+    defineTechnology("React", FaReact),
+    defineTechnology("TypeScript", SiTypescript),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
+    defineTechnology("React Router", SiReactrouter),
+    defineTechnology("Vite", SiVite),
+  ],
   "browser-extensions-manager-ui": [
     defineTechnology("React", FaReact),
     defineTechnology("TypeScript", SiTypescript),
