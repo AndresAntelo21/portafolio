@@ -37,7 +37,7 @@ export const UmanaWeb = () => {
       technologies={UMANA_TECHNOLOGIES}
       period={
         <>
-          November 2024 - <span className="text-umana-gradient">Enero 2025</span>
+          November 2024 - <span className="text-umana-gradient">January 2025</span>
         </>
       }
       links={[
