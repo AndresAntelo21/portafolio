@@ -33,6 +33,7 @@ export const browserExtensionsHobby: HobbyItem = {
   id: "browser-extensions-manager-ui",
   title: "Browser Extensions Manager UI",
   category: "Frontend Mentor",
+  accentColor: "#F25C54",
   level: "junior",
   cardDescription:
     "Manage a sample collection of browser extensions in a responsive dashboard with status filters and light and dark themes.",

@@ -1,6 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Montserrat:wght@600;700&display=swap");
 @import "tailwindcss";
 
+@theme inline {
+  --color-challenge: var(--challenge-accent);
+  --color-challenge-text: color-mix(in srgb, var(--challenge-accent) 75%, white);
+}
+
 /* Avoid horizontal scrollbar when full-bleed sections use 100vw inside a max-width main. */
 html {
   overflow-x: clip;

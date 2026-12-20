@@ -4,7 +4,7 @@ import type { HobbyItem } from "@/constants/hobbies";
 
 type Slides = NonNullable<HobbyItem["gallery"]>;
 const control =
-  "grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-teal-400 cursor-pointer";
+  "grid size-10 shrink-0 place-items-center rounded-full bg-white/10 text-white hover:bg-challenge/25 hover:text-challenge-text focus-visible:outline-challenge cursor-pointer";
 
 export function ScreenshotGallery({ slides }: { slides: Slides }) {
   const [index, setIndex] = useState(0);
@@ -42,7 +42,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           <ChevronLeft />
         </button>
         <div aria-live="polite" className="text-center text-xs sm:text-sm">
-          <span className="mr-2 text-teal-300 tabular-nums">
+          <span className="mr-2 text-challenge-text tabular-nums">
             {index + 1} / {slides.length}
           </span>
         </div>
@@ -94,12 +94,12 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
     >
       <button
         type="button"
-        className="relative flex aspect-[2/1] w-full cursor-zoom-in overflow-hidden"
+        className="group relative flex focus-visible:outline-challenge focus-visible:-outline-offset-2 aspect-[2/1] w-full cursor-zoom-in overflow-hidden"
         aria-label="Open screenshot gallery"
         onClick={() => dialog.current?.showModal()}
       >
         {images(slide)}
-        <span className="absolute top-2 right-2 rounded-full bg-black/70 p-2 text-white">
+        <span className="absolute top-2 right-2 rounded-full bg-black/80 p-2 text-white group-hover:text-challenge-text">
           <Expand size={17} />
         </span>
       </button>
@@ -120,7 +120,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
               aria-label={group.map((item) => item.alt).join("; ")}
               aria-current={i === index}
               onClick={() => select(i)}
-              className="flex aspect-[1.7] min-h-7 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 aria-current:border-teal-400 aria-current:opacity-100"
+              className="flex aspect-[1.7] min-h-7 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 hover:border-challenge/60 focus-visible:outline-challenge aria-current:border-challenge aria-current:opacity-100"
             >
               {images(group)}
             </button>

@@ -7,6 +7,7 @@ export type HobbyItem = {
   id: HobbyTechnologyStackId;
   title: string;
   category: string;
+  accentColor?: string;
   level: HobbyProjectLevel;
   cardDescription: string;
   detailDescription: string | ReactNode;

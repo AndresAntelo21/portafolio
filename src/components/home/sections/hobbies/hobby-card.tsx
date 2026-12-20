@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import ProjectCard from "@/components/home/sections/projects/projects-card";
 import { HobbyLevelBadge } from "@/components/home/sections/hobbies/hobby-level-badge";
 import { HobbyTechnologyCardRow } from "@/components/hobby-technology/hobby-technology-card-row";
-import type { HobbyItem } from "@/constants/hobbies";
+import { challengeStyle, type HobbyItem } from "@/constants/hobbies";
 
 type HobbyCardProps = HobbyItem & {
   animationIndex?: number;
@@ -13,6 +13,7 @@ export const HobbyCard = ({
   id,
   title,
   category,
+  accentColor,
   cardDescription,
   coverSrc,
   coverAlt,
@@ -29,23 +30,35 @@ export const HobbyCard = ({
       coverSrc={coverSrc}
       coverAlt={coverAlt}
       category={category}
-      categoryClassName="font-semibold text-blue-primary"
+      categoryClassName="font-semibold text-challenge-text"
       level={<HobbyLevelBadge level={level} />}
-      title={<span className="font-poppins text-xl font-bold">{title}</span>}
+      title={
+        <span
+          title={title}
+          className="font-poppins block truncate text-xl font-bold"
+        >
+          {title}
+        </span>
+      }
       description={cardDescription}
       technologies={<HobbyTechnologyCardRow stackId={technologyStackId} />}
       technologiesAriaLabel="Technologies used in this frontend challenge"
-      previewFocusRingClassName="focus-visible:ring-blue-primary"
-      className="h-full"
+      previewFocusRingClassName="focus-visible:ring-challenge"
+      className="h-full [&_header]:max-w-full"
     />
   );
 
   if (!animated) {
-    return <div className="h-full w-full">{cardBody}</div>;
+    return (
+      <div style={challengeStyle(accentColor)} className="h-full w-full">
+        {cardBody}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      style={challengeStyle(accentColor)}
       className="h-full w-full"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}

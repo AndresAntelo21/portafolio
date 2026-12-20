@@ -12,6 +12,7 @@ export const ageCalculatorAppHobby: HobbyItem = {
   id: "age-calculator-app",
   title: "Age Calculator App",
   category: "Frontend Mentor",
+  accentColor: "#854DFF",
   level: "junior",
   cardDescription:
     "Enter a birth date to see your age in years, months, and days. The calculator checks for missing fields, impossible dates, and future birthdays.",

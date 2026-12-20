@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
 import { ageCalculatorAppHobby } from "@/constants/hobbies/projects/age-calculator-app";
 import { browserExtensionsHobby } from "@/constants/hobbies/projects/browser-extensions-manager-ui";
@@ -11,4 +12,8 @@ export const HOBBY_ITEMS: HobbyItem[] = [
 
 export function getHobbyById(hobbyId: string | undefined) {
   return HOBBY_ITEMS.find((hobby) => hobby.id === hobbyId);
+}
+
+export function challengeStyle(color = "#14B8A6") {
+  return { "--challenge-accent": color } as CSSProperties;
 }
