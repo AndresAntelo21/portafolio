@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
+import { connectFourHobby } from "@/constants/hobbies/projects/connect-four-game";
 import { spaceTourismHobby } from "@/constants/hobbies/projects/space-tourism";
 import { techConferenceHobby } from "@/constants/hobbies/projects/tech-conference-site";
 import { ageCalculatorAppHobby } from "@/constants/hobbies/projects/age-calculator-app";
@@ -8,6 +9,7 @@ import { browserExtensionsHobby } from "@/constants/hobbies/projects/browser-ext
 export type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
 export const HOBBY_ITEMS: HobbyItem[] = [
+  connectFourHobby,
   spaceTourismHobby,
   techConferenceHobby,
   ageCalculatorAppHobby,

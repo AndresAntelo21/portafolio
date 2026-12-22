@@ -9,6 +9,7 @@ import {
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "connect-four-game"
   | "space-tourism-multi-page-website"
   | "tech-conference-site"
   | "browser-extensions-manager-ui"
@@ -34,6 +35,12 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "connect-four-game": [
+    defineTechnology("React", FaReact),
+    defineTechnology("TypeScript", SiTypescript),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
+    defineTechnology("Vite", SiVite),
+  ],
   "space-tourism-multi-page-website": [
     defineTechnology("React", FaReact),
     defineTechnology("TypeScript", SiTypescript),

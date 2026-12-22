@@ -18,7 +18,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const DESKTOP_SLIDES_PER_PAGE = 3;
-const MOBILE_SLIDE_BASIS = "basis-[80%]";
+const MOBILE_SLIDE_BASIS = "basis-[80%] md:basis-[calc(50%-0.5rem)]";
 const MOBILE_PREVIOUS_PEEK_RATIO = 0.07;
 const SCROLL_DURATION_MS = 32;
 
@@ -80,11 +80,13 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
   const isLg = useIsLgViewport();
   const [api, setApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [snapCount, setSnapCount] = useState(items.length);
   const lastSlideIndex = items.length - 1;
 
   const onSelect = useCallback((carouselApi: CarouselApi | undefined) => {
     if (!carouselApi) return;
     setSelectedIndex(carouselApi.selectedScrollSnap());
+    setSnapCount(carouselApi.scrollSnapList().length);
   }, []);
 
   const carouselOpts = useMemo(
@@ -93,6 +95,12 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
         ? ("start" as const)
         : (viewSize: number, snapSize: number, index: number) =>
             getMobileSlideAlign(viewSize, snapSize, index, lastSlideIndex),
+      breakpoints: {
+        "(min-width: 768px) and (max-width: 1023px)": {
+          align: "start" as const,
+          containScroll: "trimSnaps" as const,
+        },
+      },
       loop: false,
       containScroll: isLg ? ("trimSnaps" as const) : ("keepSnaps" as const),
       dragFree: false,
@@ -127,7 +135,9 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
     <Carousel
       setApi={setApi}
       opts={carouselOpts}
-      viewportClassName={isLg ? undefined : "box-border px-4"}
+      viewportClassName={
+        isLg ? undefined : "box-border px-4 md:overflow-visible md:px-0"
+      }
       className="w-full"
       aria-label={ariaLabel}
     >
@@ -136,10 +146,10 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
           <div
             className={cn(
               "min-w-0",
-              !isLg && "-mx-4 w-[calc(100%+2rem)]",
+              !isLg && "-mx-4 w-[calc(100%+2rem)] md:mx-0 md:w-full",
             )}
           >
-            <CarouselContent className={cn(isLg ? "-ml-4" : "!-ml-0")}>
+            <CarouselContent className={cn(isLg ? "-ml-4" : "!-ml-0 md:gap-4")}>
               {items.map((item, index) => (
                 <CarouselItem
                   key={item.id}
@@ -147,7 +157,7 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
                     isLg && "basis-1/3 pl-4",
                     !isLg && MOBILE_SLIDE_BASIS,
                     !isLg && index === 0 && "!pl-0",
-                    !isLg && index > 0 && "pl-4",
+                    !isLg && index > 0 && "pl-4 md:pl-0",
                   )}
                 >
                   {renderSlide(item)}
@@ -175,13 +185,13 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
           </CarouselNext>
         </div>
 
-        {items.length > 1 ? (
+        {snapCount > 1 ? (
           <div
             className="flex items-center justify-center gap-2 lg:hidden"
             role="tablist"
             aria-label={`${ariaLabel} slides`}
           >
-            {items.map((item, index) => {
+            {items.slice(0, snapCount).map((item, index) => {
               const isActive = index === selectedIndex;
 
               return (
@@ -194,7 +204,7 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
                   className={cn(
                     "h-2 rounded-full transition-all duration-300",
                     isActive
-                      ? "w-6 bg-blue-primary"
+                      ? "bg-blue-primary w-6"
                       : "w-2 bg-white/30 hover:bg-white/50",
                   )}
                   onClick={() => api?.scrollTo(index)}
