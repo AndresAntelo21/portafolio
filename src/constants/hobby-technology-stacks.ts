@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaReact } from "react-icons/fa";
+import { FaCss3Alt, FaReact } from "react-icons/fa";
 import {
   SiReactrouter,
   SiTailwindcss,
@@ -9,6 +9,7 @@ import {
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "space-tourism-multi-page-website"
   | "tech-conference-site"
   | "browser-extensions-manager-ui"
   | "url-shortening-api-landing"
@@ -33,6 +34,13 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "space-tourism-multi-page-website": [
+    defineTechnology("React", FaReact),
+    defineTechnology("TypeScript", SiTypescript),
+    defineTechnology("CSS", FaCss3Alt),
+    defineTechnology("React Router", SiReactrouter),
+    defineTechnology("Vite", SiVite),
+  ],
   "tech-conference-site": [
     defineTechnology("React", FaReact),
     defineTechnology("TypeScript", SiTypescript),
