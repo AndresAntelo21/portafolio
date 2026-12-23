@@ -3,6 +3,7 @@
 import { ContactButton } from "@/components/button/contact-button";
 // import Aurora from "@/components/ui/Aurora/Aurora";
 import TiltedCard from "@/components/ui/TiltedCard/TiltedCard";
+import { Globe } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 
 const MinecraftSkinHeadTrack = lazy(() =>
@@ -25,6 +26,10 @@ export const Hero = () => {
               and I'm a{" "}
               <span className="text-blue-primary">Full Stack developer</span>.
             </h1>
+            <p className="flex items-center gap-2 text-sm font-normal text-zinc-300 md:text-base">
+              <Globe aria-hidden="true" className="size-4" />
+              Spanish (Native) · English (B2)
+            </p>
             <div className="hidden lg:block">
               <ContactButton className="items-start" />
             </div>
