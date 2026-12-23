@@ -1,3 +1,4 @@
+import { SectionCollage } from "../shared/section-collage";
 import {
   useEffect,
   useMemo,
@@ -63,13 +64,17 @@ export const Projects: React.FC<ProjectsProps> = ({ className }) => {
   return (
     <div
       className={cn(
-        "font-poppins flex flex-col gap-4 py-10 lg:gap-8",
+        "font-poppins flex flex-col gap-4 pb-10 lg:gap-8",
+        !isStandalonePage && "pt-10",
         className,
       )}
     >
-      <SectionHeading className="relative z-10 text-left text-3xl font-bold">
-        MY <span className="text-blue-primary">PROJECTS</span>
-      </SectionHeading>
+      <div className="flex flex-col gap-2">
+        {isStandalonePage && <SectionCollage section="projects" />}
+        <SectionHeading className="relative z-10 text-left text-3xl font-bold">
+          MY <span className="text-blue-primary">PROJECTS</span>
+        </SectionHeading>
+      </div>
 
       <div
         ref={cardsTopRef}

@@ -1,3 +1,4 @@
+import { SectionCollage } from "../shared/section-collage";
 import { useLocation } from "react-router-dom";
 import { ExperienceCard } from "../projects/experience-card";
 
@@ -47,9 +48,10 @@ export const WorkExperience: React.FC<WorkExperienceProps> = ({
 
   return (
     <div
-      className={`font-poppins flex flex-col gap-10 pt-2 text-2xl lg:text-center ${className}`}
+      className={`font-poppins flex flex-col gap-10 ${isStandalonePage ? "" : "pt-2"} text-2xl lg:text-center ${className}`}
     >
       <div className="flex flex-col gap-2">
+        {isStandalonePage && <SectionCollage section="experience" />}
         <SectionHeading className="relative z-10 text-left text-3xl font-bold">
           WORK <span className="text-blue-primary">EXPERIENCE</span>
         </SectionHeading>
