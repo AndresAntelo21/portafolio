@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 
 interface ExperienceCardProps {
@@ -28,6 +29,7 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
   constructionMessage = "Portfolio under construction",
   animationIndex = 0,
 }) => {
+  const [preview, setPreview] = useState<"idle" | "loading" | "ready">("idle");
   const handleRedirect = () => {
     if (linkUrl && !isUnderConstruction) {
       window.location.href = linkUrl;
@@ -42,19 +44,31 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
         onKeyDown={linkUrl && !isUnderConstruction ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleRedirect(); } } : undefined}
         aria-label={linkUrl && !isUnderConstruction ? "View work experience details" : "Portfolio under construction"}
         className={`transform transition-transform duration-300 hover:scale-105 ${linkUrl && !isUnderConstruction ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "touch" && !isUnderConstruction && preview === "idle") {
+            setPreview("loading");
+          }
+        }}
         onClick={handleRedirect}
       >
         <div className="size-40 rounded-2xl overflow-hidden w-full shadow-lg relative group">
           <img
+            loading="lazy"
+            decoding="async"
+            onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
             src={imageSrc}
             alt="Experience Image"
-            className={`h-full w-full object-cover transition-opacity duration-300 ${!isUnderConstruction ? 'hover:opacity-0' : ''}`}
+            className="image-placeholder h-full w-full object-cover"
           />
-          <img
-            src={hoverImageSrc}
-            alt="Hover Image"
-            className={`h-full w-full object-cover absolute top-0 left-0 transition-opacity duration-300 ${!isUnderConstruction ? 'opacity-0 hover:opacity-100' : 'opacity-0'}`}
-          />
+          {preview !== "idle" && (
+            <img
+              src={hoverImageSrc}
+              alt=""
+              onLoad={() => setPreview("ready")}
+              onError={() => setPreview("idle")}
+              className={`pointer-events-none absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 ${preview === "ready" ? "group-hover:opacity-100" : ""}`}
+            />
+          )}
           {isUnderConstruction && (
             <div className="absolute bottom-3 right-3 z-10">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg">

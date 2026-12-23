@@ -72,12 +72,15 @@ export function ProjectCard({
           )}
         >
           <img
+            loading="lazy"
+            decoding="async"
+            onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
             src={coverSrc}
             alt={coverAlt}
             className={
               fullCover
-                ? "h-full w-full bg-linear-to-b from-[#040918] to-[#091540] object-contain"
-                : "h-full w-full object-cover transition-transform duration-500 ease-out group-hover/preview:scale-[1.02]"
+                ? "image-placeholder h-full w-full bg-linear-to-b from-[#040918] to-[#091540] object-contain"
+                : "image-placeholder h-full w-full object-cover transition-transform duration-500 ease-out group-hover/preview:scale-[1.02]"
             }
           />
           <div

@@ -3,8 +3,14 @@
 import { ContactButton } from "@/components/button/contact-button";
 // import Aurora from "@/components/ui/Aurora/Aurora";
 import TiltedCard from "@/components/ui/TiltedCard/TiltedCard";
-import { MinecraftSkinHeadTrack } from "@/components/ui/MinecraftSkinHeadTrack/MinecraftSkinHeadTrack";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+
+const MinecraftSkinHeadTrack = lazy(() =>
+  import("@/components/ui/MinecraftSkinHeadTrack/MinecraftSkinHeadTrack").then(
+    (module) => ({ default: module.MinecraftSkinHeadTrack }),
+  ),
+);
+const portrait = "/hero/me-background.webp";
 
 export const Hero = () => {
   const [minecraftCard, setMinecraftCard] = useState(false);
@@ -28,7 +34,7 @@ export const Hero = () => {
               imageSrc={
                 minecraftCard
                   ? "/minecraft-skin/background-skin.webp"
-                  : "/hero/me-background.webp"
+                  : (window.portfolioHeroes?.[portrait]?.src ?? portrait)
               }
               altText="Full Stack Developer"
               containerHeight="300px"
@@ -58,11 +64,13 @@ export const Hero = () => {
                   <div className="relative h-full w-full overflow-hidden">
                     <div className="flex h-full w-full items-end justify-center overflow-hidden">
                       <div className="origin-bottom translate-y-48 scale-[0.9]">
-                        <MinecraftSkinHeadTrack
-                          skin="/minecraft-skin/mine-andres.png"
-                          width={320}
-                          height={480}
-                        />
+                        <Suspense fallback={null}>
+                          <MinecraftSkinHeadTrack
+                            skin="/minecraft-skin/mine-andres.png"
+                            width={320}
+                            height={480}
+                          />
+                        </Suspense>
                       </div>
                     </div>
                   </div>

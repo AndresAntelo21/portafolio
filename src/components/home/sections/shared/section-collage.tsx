@@ -3,6 +3,7 @@ type SectionCollageProps = {
 };
 
 export function SectionCollage({ section }: SectionCollageProps) {
+  const path = `/section-heroes/${section}.webp`;
   return (
     <div
       aria-hidden="true"
@@ -10,10 +11,11 @@ export function SectionCollage({ section }: SectionCollageProps) {
       style={{ marginLeft: "calc(50% - 50vw)" }}
     >
       <img
-        src={`/section-heroes/${section}.webp`}
+        {...(window.portfolioHeroes?.[path] ?? { src: path })}
         alt=""
+        onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
         fetchPriority="high"
-        className="h-[clamp(11rem,min(25vw,43svh),28rem)] w-full object-cover object-center"
+        className="image-placeholder h-[clamp(11rem,min(25vw,43svh),28rem)] w-full object-cover object-center"
         style={{
           maskImage:
             "linear-gradient(to bottom, #000 0%, #000e 32%, #0008 60%, #0002 82%, transparent 100%)",

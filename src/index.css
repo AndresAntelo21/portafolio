@@ -331,3 +331,6 @@ html {
 .shiny-text.disabled {
   animation: none;
 }
+.image-placeholder:not([data-loaded]) {
+  background: linear-gradient(105deg, #14151a, #1e2028, #14151a);
+}

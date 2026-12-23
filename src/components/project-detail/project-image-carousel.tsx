@@ -30,10 +30,12 @@ export function ProjectImageCarousel({
         loop
         className="h-60 w-full lg:h-[28rem]"
       >
-        {slides.map((slide) => (
+        {slides.map((slide, index) => (
           <SwiperSlide key={slide.src}>
             <div className="flex h-full w-full">
               <img
+                loading={index === 0 ? "eager" : "lazy"}
+                decoding="async"
                 src={slide.src}
                 alt={slide.alt}
                 className="h-full w-full object-cover"
