@@ -36,7 +36,7 @@ export function MinecraftSkinHeadTrack({
     const controls = createOrbitControls(skinViewer);
     controls.enablePan = false;
     controls.enableRotate = false;
-    controls.enableZoom = true;
+    controls.enableZoom = false;
 
     const look = { yaw: 0, pitch: 0 };
 
