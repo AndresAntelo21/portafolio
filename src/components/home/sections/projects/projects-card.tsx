@@ -7,6 +7,7 @@ export interface ProjectCardProps {
   previewAriaLabel: string;
   coverSrc: string;
   fullCover?: boolean;
+  previewImageClassName?: string;
   /** Use `""` when the cover is decorative and `previewAriaLabel` carries the meaning. */
   coverAlt?: string;
   category: string;
@@ -33,6 +34,7 @@ export function ProjectCard({
   previewAriaLabel,
   coverSrc,
   fullCover = false,
+  previewImageClassName,
   coverAlt = "",
   category,
   categoryClassName = "text-white/70",
@@ -77,11 +79,12 @@ export function ProjectCard({
             onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
             src={coverSrc}
             alt={coverAlt}
-            className={
+            className={cn(
               fullCover
                 ? "image-placeholder h-full w-full bg-linear-to-b from-[#040918] to-[#091540] object-contain"
-                : "image-placeholder h-full w-full object-cover transition-transform duration-500 ease-out group-hover/preview:scale-[1.02]"
-            }
+                : "image-placeholder h-full w-full object-cover transition-transform duration-500 ease-out group-hover/preview:scale-[1.02]",
+              previewImageClassName,
+            )}
           />
           <div
             className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center rounded-2xl bg-black/50 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100 lg:rounded-t-2xl lg:rounded-b-none"

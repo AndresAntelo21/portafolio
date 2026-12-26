@@ -17,6 +17,7 @@ export const HobbyCard = ({
   cardDescription,
   coverSrc,
   coverAlt,
+  homeCover,
   technologyStackId,
   level,
   animationIndex = 0,
@@ -26,7 +27,8 @@ export const HobbyCard = ({
     <ProjectCard
       to={`/hobbies/${id}`}
       previewAriaLabel={`View frontend challenge ${title}`}
-      fullCover={id === "browser-extensions-manager-ui"}
+      fullCover={id === "browser-extensions-manager-ui" && coverSrc !== homeCover?.src}
+      previewImageClassName={coverSrc === homeCover?.src ? "object-top" : undefined}
       coverSrc={coverSrc}
       coverAlt={coverAlt}
       category={category}
