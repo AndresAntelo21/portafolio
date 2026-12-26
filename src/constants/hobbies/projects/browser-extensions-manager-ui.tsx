@@ -42,6 +42,10 @@ export const browserExtensionsHobby: HobbyItem = {
     "Browse a grid that adapts from one to three columns as the screen gets wider.",
   ],
   coverSrc: cover,
+  homeCover: {
+    src: base + "/extensions/cover.webp",
+    alt: "Browser Extensions Manager in light mode on the left and dark mode on the right",
+  },
   gallery,
   coverAlt:
     "Dark dashboard showing twelve extension cards with status switches and removal controls",

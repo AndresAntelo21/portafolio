@@ -13,6 +13,13 @@ export const SideProjectsCarousel = ({ items }: SideProjectsCarouselProps) => (
     getSlideAriaLabel={(hobby, index) =>
       `Go to side project ${index + 1}: ${hobby.title}`
     }
-    renderSlide={(hobby) => <HobbyCard {...hobby} animated={false} />}
+    renderSlide={(hobby) => (
+      <HobbyCard
+        {...hobby}
+        coverSrc={hobby.homeCover?.src ?? hobby.coverSrc}
+        coverAlt={hobby.homeCover?.alt ?? hobby.coverAlt}
+        animated={false}
+      />
+    )}
   />
 );
