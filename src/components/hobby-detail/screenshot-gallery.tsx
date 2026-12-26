@@ -1,5 +1,11 @@
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  MoveHorizontal,
+  X,
+} from "lucide-react";
 import type { HobbyItem } from "@/constants/hobbies";
 
 type Slides = NonNullable<HobbyItem["gallery"]>;
@@ -8,6 +14,7 @@ const control =
 
 export function ScreenshotGallery({ slides }: { slides: Slides }) {
   const [index, setIndex] = useState(0);
+  const [split, setSplit] = useState(50);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<number | null>(null);
   const strip = useRef<HTMLDivElement>(null);
@@ -18,16 +25,53 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
     setIndex(i);
   }
 
-  function images(group: Slides[number]) {
+  function images(group: Slides[number], full = false, dark = false) {
     return group.map((item) => (
       <img
         key={item.src}
-        src={item.src}
-        alt={item.alt}
+        src={dark ? item.darkSrc : item.src}
+        alt={dark ? "" : item.alt}
         draggable={false}
-        className="h-full min-w-0 flex-1 object-cover object-top"
+        className={
+          full
+            ? "min-w-0 flex-1"
+            : "h-full min-w-0 flex-1 object-cover object-top"
+        }
       />
     ));
+  }
+
+  function comparison(full = false) {
+    if (!slide.every((item) => item.darkSrc)) return null;
+    return (
+      <>
+        <div
+          className="pointer-events-none absolute inset-0 flex items-start"
+          style={{ clipPath: `inset(0 0 0 ${split}%)` }}
+        >
+          {images(slide, full, true)}
+        </div>
+        <div
+          className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-md"
+          style={{ left: split + "%" }}
+        >
+          <MoveHorizontal className="bg-challenge absolute top-1/2 left-1/2 size-9 -translate-1/2 rounded-full border-2 border-white p-1.5 text-white shadow-lg" />
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={split}
+          aria-label="Compare light and dark themes"
+          aria-valuetext={split + "% light, " + (100 - split) + "% dark"}
+          onChange={(event) => setSplit(event.target.valueAsNumber)}
+          onKeyDown={(event) => event.stopPropagation()}
+          onTouchStart={(event) => event.stopPropagation()}
+          onTouchEnd={(event) => event.stopPropagation()}
+          className="absolute inset-x-0 top-1/2 h-12 w-full -translate-y-1/2 cursor-ew-resize touch-pan-y opacity-0 focus-visible:opacity-100"
+        />
+      </>
+    );
   }
 
   function controls() {
@@ -42,7 +86,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           <ChevronLeft />
         </button>
         <div aria-live="polite" className="text-center text-xs sm:text-sm">
-          <span className="mr-2 text-challenge-text tabular-nums">
+          <span className="text-challenge-text mr-2 tabular-nums">
             {index + 1} / {slides.length}
           </span>
         </div>
@@ -92,17 +136,20 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
         start.current = null;
       }}
     >
-      <button
-        type="button"
-        className="group relative flex focus-visible:outline-challenge focus-visible:-outline-offset-2 aspect-[2/1] w-full cursor-zoom-in overflow-hidden"
-        aria-label="Open screenshot gallery"
-        onClick={() => dialog.current?.showModal()}
-      >
-        {images(slide)}
-        <span className="absolute top-2 right-2 rounded-full bg-black/80 p-2 text-white group-hover:text-challenge-text">
-          <Expand size={17} />
-        </span>
-      </button>
+      <div className="relative overflow-hidden">
+        <button
+          type="button"
+          className="group focus-visible:outline-challenge relative flex aspect-[2/1] w-full cursor-zoom-in overflow-hidden focus-visible:-outline-offset-2"
+          aria-label="Open screenshot gallery"
+          onClick={() => dialog.current?.showModal()}
+        >
+          {images(slide)}
+          <span className="group-hover:text-challenge-text absolute top-2 right-2 z-10 rounded-full bg-black/80 p-2 text-white">
+            <Expand size={17} />
+          </span>
+        </button>
+        {comparison()}
+      </div>
       <div className="flex items-center gap-1 px-1 py-2 sm:gap-3 sm:px-3">
         <button
           type="button"
@@ -120,7 +167,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
               aria-label={group.map((item) => item.alt).join("; ")}
               aria-current={i === index}
               onClick={() => select(i)}
-              className="flex aspect-[1.7] min-h-7 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 hover:border-challenge/60 focus-visible:outline-challenge aria-current:border-challenge aria-current:opacity-100"
+              className="hover:border-challenge/60 focus-visible:outline-challenge aria-current:border-challenge flex aspect-[1.7] min-h-7 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 aria-current:opacity-100"
             >
               {images(group)}
             </button>
@@ -148,14 +195,10 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           key={index}
           className="flex max-h-[78dvh] items-start overflow-y-auto overscroll-contain [scrollbar-width:none]"
         >
-          {slide.map((item) => (
-            <img
-              key={item.src}
-              src={item.src}
-              alt={item.alt}
-              className="min-w-0 flex-1"
-            />
-          ))}
+          <div className="relative flex w-full items-start overflow-hidden">
+            {images(slide, true)}
+            {comparison(true)}
+          </div>
         </div>
       </dialog>
     </section>

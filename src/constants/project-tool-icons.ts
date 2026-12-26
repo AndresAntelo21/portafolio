@@ -1,6 +1,7 @@
 const FAVICON_PATTERN = /favicon/i;
 
 export const PROJECT_TOOL_ICON_BY_TITLE: Record<string, string> = {
+  Astro: "/tools/astro.svg",
   React: "/tools/react.svg",
   TypeScript: "/tools/typescript.svg",
   "Tailwind CSS": "/tools/tailwind.svg",
