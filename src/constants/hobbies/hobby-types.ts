@@ -13,7 +13,6 @@ export type HobbyItem = {
   detailDescription: string | ReactNode;
   features: string[];
   coverSrc: string;
-  homeCover?: { src: string; alt: string };
   gallery?: { src: string; darkSrc?: string; alt: string }[][];
   coverAlt: string;
   technologyStackId: HobbyTechnologyStackId;

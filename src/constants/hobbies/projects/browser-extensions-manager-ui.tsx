@@ -2,14 +2,14 @@ import { SiFrontendmentor, SiGithub } from "react-icons/si";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
 const base = "/hobbies-projects/frontend-mentor";
-const cover = base + "/browser-extensions-all.webp";
+const darkAll = base + "/browser-extensions-all.webp";
 const filters = ["All", "Active", "Inactive"];
 function screenshot(filter: string, mobile = false) {
   const prefix = base + "/extensions/" + (mobile ? "mobile-" : "");
   const suffix = "-" + filter.toLowerCase() + ".webp";
   return {
     src: prefix + "light" + suffix,
-    darkSrc: !mobile && filter === "All" ? cover : prefix + "dark" + suffix,
+    darkSrc: !mobile && filter === "All" ? darkAll : prefix + "dark" + suffix,
     alt: (mobile ? "Mobile" : "Desktop") + ", " + filter + " extensions",
   };
 }
@@ -41,14 +41,10 @@ export const browserExtensionsHobby: HobbyItem = {
     "Switch between light and dark themes and keep your preference across visits.",
     "Browse a grid that adapts from one to three columns as the screen gets wider.",
   ],
-  coverSrc: cover,
-  homeCover: {
-    src: base + "/extensions/cover.webp",
-    alt: "Browser Extensions Manager in light mode on the left and dark mode on the right",
-  },
+  coverSrc: base + "/extensions/cover.webp",
   gallery,
   coverAlt:
-    "Dark dashboard showing twelve extension cards with status switches and removal controls",
+    "Browser Extensions Manager in light mode on the left and dark mode on the right",
   technologyStackId: "browser-extensions-manager-ui",
   period: "Nov 15 - Dec 19, 2026",
   links: [
