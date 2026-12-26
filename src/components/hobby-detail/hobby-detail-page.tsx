@@ -1,12 +1,16 @@
 import { ScreenshotGallery } from "./screenshot-gallery";
 import { useEffect } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { HobbyCard } from "@/components/home/sections/hobbies/hobby-card";
 import { HobbyLevelBadge } from "@/components/home/sections/hobbies/hobby-level-badge";
 import { ProjectDetailLayout } from "@/components/project-detail/project-detail-layout";
 import { ProjectDetailSection } from "@/components/project-detail/project-detail-section";
 import { ProjectImageCarousel } from "@/components/project-detail/project-image-carousel";
-import { getHobbyDetailTechnologies } from "@/constants/hobby-technology-stacks";
-import { challengeStyle, getHobbyById } from "@/constants/hobbies";
+import {
+  getHobbyDetailTechnologies,
+  getHobbyTechnologyStack,
+} from "@/constants/hobby-technology-stacks";
+import { challengeStyle, getHobbyById, HOBBY_ITEMS } from "@/constants/hobbies";
 
 const HOBBY_ACCENT = {
   accentTextClassName: "text-challenge-text",
@@ -30,6 +34,23 @@ export const HobbyDetailPage = () => {
   if (!hobby) {
     return <Navigate to="/hobbies" replace />;
   }
+
+  const technologies = getHobbyDetailTechnologies(hobby.technologyStackId);
+  const stack = new Set(technologies.map(({ title }) => title));
+  const related = HOBBY_ITEMS.filter((item) => item.id !== hobby.id)
+    .map((item) => ({
+      item,
+      score:
+        getHobbyTechnologyStack(item.technologyStackId).filter(({ title }) =>
+          stack.has(title),
+        ).length +
+        Number(item.level === hobby.level) +
+        (item.gallery?.[0]?.[0]?.darkSrc && hobby.gallery?.[0]?.[0]?.darkSrc
+          ? 3
+          : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
 
   return (
     <div style={challengeStyle(hobby.accentColor)}>
@@ -56,7 +77,7 @@ export const HobbyDetailPage = () => {
             </p>
           </header>
         }
-        technologies={getHobbyDetailTechnologies(hobby.technologyStackId)}
+        technologies={technologies}
         period={hobby.period}
         links={hobby.links ?? []}
         {...HOBBY_ACCENT}
@@ -83,6 +104,30 @@ export const HobbyDetailPage = () => {
           </ul>
         </ProjectDetailSection>
       </ProjectDetailLayout>
+      <section
+        className="mt-2 border-t border-white/10 pt-8 pb-8"
+        aria-labelledby="related-challenges"
+      >
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h2
+            id="related-challenges"
+            className="font-poppins text-challenge-text text-sm font-semibold tracking-[0.24em] uppercase"
+          >
+            Related challenges
+          </h2>
+          <Link
+            to="/hobbies"
+            className="text-sm text-white/70 hover:text-white"
+          >
+            View all challenges
+          </Link>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-3">
+          {related.map(({ item }) => (
+            <HobbyCard key={item.id} {...item} animated={false} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 };

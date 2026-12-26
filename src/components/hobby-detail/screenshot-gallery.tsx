@@ -189,7 +189,10 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
         >
           <ChevronLeft />
         </button>
-        <div ref={strip} className="flex min-w-0 flex-1 gap-1 sm:gap-2">
+        <div
+          ref={strip}
+          className="flex min-w-0 flex-1 justify-center gap-1 sm:gap-2"
+        >
           {slides.map((group, i) => (
             <button
               key={group[0].src}
@@ -197,7 +200,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
               aria-label={group.map((item) => item.alt).join("; ")}
               aria-current={i === index}
               onClick={() => select(i)}
-              className="hover:border-challenge/60 focus-visible:outline-challenge aria-current:border-challenge flex aspect-[1.7] min-h-7 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 aria-current:opacity-100"
+              className="hover:border-challenge/60 focus-visible:outline-challenge aria-current:border-challenge flex aspect-[1.7] min-h-7 min-w-0 basis-[calc((100%-1rem)/5)] cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 aria-current:opacity-100 sm:basis-[calc((100%-2rem)/5)]"
             >
               {images(group, false, 50)}
             </button>

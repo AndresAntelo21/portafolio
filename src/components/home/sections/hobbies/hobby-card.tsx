@@ -40,7 +40,7 @@ export const HobbyCard = ({
           {title}
         </span>
       }
-      description={cardDescription}
+      description={<span className="line-clamp-2">{cardDescription}</span>}
       technologies={<HobbyTechnologyCardRow stackId={technologyStackId} />}
       technologiesAriaLabel="Technologies used in this frontend challenge"
       previewFocusRingClassName="focus-visible:ring-challenge"
