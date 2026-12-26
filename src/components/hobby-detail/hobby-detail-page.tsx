@@ -1,4 +1,5 @@
 import { ScreenshotGallery } from "./screenshot-gallery";
+import { ChallengeIcon } from "@/components/home/sections/hobbies/challenge-icon";
 import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { HobbyCard } from "@/components/home/sections/hobbies/hobby-card";
@@ -67,8 +68,9 @@ export const HobbyDetailPage = () => {
         header={
           <header className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="flex min-w-0 flex-col gap-3">
-              <h1 className="font-poppins text-3xl font-bold text-white md:text-4xl">
-                {hobby.title}
+              <h1 className="font-poppins flex items-center gap-3 text-3xl font-bold text-white md:text-4xl">
+                <ChallengeIcon id={hobby.id} />
+                <span className="min-w-0">{hobby.title}</span>
               </h1>
               <HobbyLevelBadge level={hobby.level} />
             </div>

@@ -1,0 +1,23 @@
+import type { HobbyItem } from "@/constants/hobbies";
+
+const icons: Partial<Record<HobbyItem["id"], string>> = {
+  "age-calculator-app": "frontend-mentor.png",
+  "browser-extensions-manager-ui": "browser-extensions-manager-ui.ico",
+  "connect-four-game": "connect-four-game.svg",
+  "note-taking-web-app": "note-taking-web-app.svg",
+  "space-tourism-multi-page-website": "space-tourism-multi-page-website.svg",
+  "tech-conference-site": "frontend-mentor.png",
+};
+
+export function ChallengeIcon({ id }: Pick<HobbyItem, "id">) {
+  const icon = icons[id];
+  if (!icon) return null;
+
+  return (
+    <img
+      src={`/hobbies-projects/frontend-mentor/icons/${icon}`}
+      alt=""
+      className="size-[1em] shrink-0 object-contain"
+    />
+  );
+}

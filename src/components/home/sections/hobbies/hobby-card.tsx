@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { ChallengeIcon } from "./challenge-icon";
 import ProjectCard from "@/components/home/sections/projects/projects-card";
 import { HobbyLevelBadge } from "@/components/home/sections/hobbies/hobby-level-badge";
 import { HobbyTechnologyCardRow } from "@/components/hobby-technology/hobby-technology-card-row";
@@ -35,9 +36,10 @@ export const HobbyCard = ({
       title={
         <span
           title={title}
-          className="font-poppins block truncate text-xl font-bold"
+          className="font-poppins flex min-w-0 items-center gap-2 text-xl font-bold"
         >
-          {title}
+          <ChallengeIcon id={id} />
+          <span className="truncate">{title}</span>
         </span>
       }
       description={<span className="line-clamp-2">{cardDescription}</span>}
