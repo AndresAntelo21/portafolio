@@ -20,37 +20,67 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
   const strip = useRef<HTMLDivElement>(null);
   const slide = slides[index];
 
-  function select(next: number) {
+  const requested = useRef(0);
+
+  async function select(next: number) {
     const i = (next + slides.length) % slides.length;
+    requested.current = i;
+    if (slides[i].every((item) => item.darkSrc)) {
+      // Keep the current pair visible until both themes are ready.
+      await Promise.allSettled(
+        slides[i].flatMap(({ src, darkSrc }) =>
+          [src, darkSrc!].map((url) => {
+            const image = new Image();
+            image.src = url;
+            return image.decode();
+          }),
+        ),
+      );
+      if (requested.current !== i) return;
+    }
+    setSplit(50);
     setIndex(i);
   }
 
-  function images(group: Slides[number], full = false, dark = false) {
-    return group.map((item) => (
-      <img
-        key={item.src}
-        src={dark ? item.darkSrc : item.src}
-        alt={dark ? "" : item.alt}
-        draggable={false}
-        className={
-          full
-            ? "min-w-0 flex-1"
-            : "h-full min-w-0 flex-1 object-cover object-top"
-        }
-      />
-    ));
+  function images(group: Slides[number], full = false, position = split) {
+    return group.map((item, column) => {
+      const cut = Math.min(
+        100,
+        Math.max(0, position * group.length - column * 100),
+      );
+      return (
+        <span
+          key={item.src}
+          className={
+            full ? "relative min-w-0 flex-1" : "relative h-full min-w-0 flex-1"
+          }
+        >
+          <img
+            src={item.src}
+            alt={item.alt}
+            draggable={false}
+            className={
+              full ? "block w-full" : "h-full w-full object-cover object-top"
+            }
+          />
+          {item.darkSrc && (
+            <img
+              src={item.darkSrc}
+              alt=""
+              draggable={false}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+              style={{ clipPath: "inset(0 0 0 " + cut + "%)" }}
+            />
+          )}
+        </span>
+      );
+    });
   }
 
-  function comparison(full = false) {
+  function comparison() {
     if (!slide.every((item) => item.darkSrc)) return null;
     return (
       <>
-        <div
-          className="pointer-events-none absolute inset-0 flex items-start"
-          style={{ clipPath: `inset(0 0 0 ${split}%)` }}
-        >
-          {images(slide, full, true)}
-        </div>
         <div
           className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-md"
           style={{ left: split + "%" }}
@@ -68,7 +98,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           onKeyDown={(event) => event.stopPropagation()}
           onTouchStart={(event) => event.stopPropagation()}
           onTouchEnd={(event) => event.stopPropagation()}
-          className="absolute inset-x-0 top-1/2 h-12 w-full -translate-y-1/2 cursor-ew-resize touch-pan-y opacity-0 focus-visible:opacity-100"
+          className="absolute inset-x-0 top-1/2 h-12 w-full -translate-y-1/2 cursor-ew-resize touch-pan-y opacity-0"
         />
       </>
     );
@@ -81,7 +111,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           type="button"
           className={control}
           aria-label="Previous screenshot"
-          onClick={() => select(index - 1)}
+          onClick={() => select(requested.current - 1)}
         >
           <ChevronLeft />
         </button>
@@ -94,7 +124,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           type="button"
           className={control}
           aria-label="Next screenshot"
-          onClick={() => select(index + 1)}
+          onClick={() => select(requested.current + 1)}
         >
           <ChevronRight />
         </button>
@@ -119,7 +149,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
-          select(index + (event.key === "ArrowLeft" ? -1 : 1));
+          select(requested.current + (event.key === "ArrowLeft" ? -1 : 1));
         }
       }}
       onTouchStart={(event) => {
@@ -132,11 +162,11 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
         )
           return;
         const dx = event.changedTouches[0].clientX - start.current;
-        if (Math.abs(dx) > 65) select(index + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 65) select(requested.current + (dx < 0 ? 1 : -1));
         start.current = null;
       }}
     >
-      <div className="relative overflow-hidden">
+      <div className="has-[input:focus-visible]:ring-challenge relative overflow-hidden has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-inset">
         <button
           type="button"
           className="group focus-visible:outline-challenge relative flex aspect-[2/1] w-full cursor-zoom-in overflow-hidden focus-visible:-outline-offset-2"
@@ -155,7 +185,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           type="button"
           className={control}
           aria-label="Previous screenshot"
-          onClick={() => select(index - 1)}
+          onClick={() => select(requested.current - 1)}
         >
           <ChevronLeft />
         </button>
@@ -169,7 +199,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
               onClick={() => select(i)}
               className="hover:border-challenge/60 focus-visible:outline-challenge aria-current:border-challenge flex aspect-[1.7] min-h-7 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-65 hover:opacity-100 aria-current:opacity-100"
             >
-              {images(group)}
+              {images(group, false, 50)}
             </button>
           ))}
         </div>
@@ -177,7 +207,7 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           type="button"
           className={control}
           aria-label="Next screenshot"
-          onClick={() => select(index + 1)}
+          onClick={() => select(requested.current + 1)}
         >
           <ChevronRight />
         </button>
@@ -195,9 +225,9 @@ export function ScreenshotGallery({ slides }: { slides: Slides }) {
           key={index}
           className="flex max-h-[78dvh] items-start overflow-y-auto overscroll-contain [scrollbar-width:none]"
         >
-          <div className="relative flex w-full items-start overflow-hidden">
+          <div className="has-[input:focus-visible]:ring-challenge relative flex w-full items-start overflow-hidden has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-inset">
             {images(slide, true)}
-            {comparison(true)}
+            {comparison()}
           </div>
         </div>
       </dialog>

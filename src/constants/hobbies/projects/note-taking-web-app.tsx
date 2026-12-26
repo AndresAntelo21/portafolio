@@ -48,7 +48,7 @@ export const notesHobby: HobbyItem = {
     })),
   ],
   technologyStackId: "note-taking-web-app",
-  period: "Dec 26, 2026",
+  period: "Dec 23 - Dec 26, 2026",
   links: [
     {
       href: "https://note-taking-web-app-eight-alpha.vercel.app/",

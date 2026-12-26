@@ -36,7 +36,7 @@ export const HobbyDetailPage = () => {
       <ProjectDetailLayout
         carousel={
           hobby.gallery?.length ? (
-            <ScreenshotGallery slides={hobby.gallery} />
+            <ScreenshotGallery key={hobby.id} slides={hobby.gallery} />
           ) : (
             <ProjectImageCarousel
               slides={[{ src: hobby.coverSrc, alt: hobby.coverAlt }]}

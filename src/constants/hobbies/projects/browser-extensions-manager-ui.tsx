@@ -4,29 +4,18 @@ import type { HobbyItem } from "@/constants/hobbies/hobby-types";
 const base = "/hobbies-projects/frontend-mentor";
 const cover = base + "/browser-extensions-all.webp";
 const filters = ["All", "Active", "Inactive"];
-const themes = ["Dark", "Light"];
-function screenshot(theme: string, filter: string, mobile = false) {
-  const name =
-    (mobile ? "mobile-" : "") +
-    theme.toLowerCase() +
-    "-" +
-    filter.toLowerCase();
+function screenshot(filter: string, mobile = false) {
+  const prefix = base + "/extensions/" + (mobile ? "mobile-" : "");
+  const suffix = "-" + filter.toLowerCase() + ".webp";
   return {
-    src: name === "dark-all" ? cover : base + "/extensions/" + name + ".webp",
-    alt: [
-      mobile ? "Mobile" : "Desktop",
-      theme + " mode",
-      filter + " extensions",
-    ].join(", "),
+    src: prefix + "light" + suffix,
+    darkSrc: !mobile && filter === "All" ? cover : prefix + "dark" + suffix,
+    alt: (mobile ? "Mobile" : "Desktop") + ", " + filter + " extensions",
   };
 }
 const gallery = [
-  ...filters.flatMap((filter) =>
-    themes.map((theme) => [screenshot(theme, filter)]),
-  ),
-  ...themes.map((theme) =>
-    filters.map((filter) => screenshot(theme, filter, true)),
-  ),
+  ...filters.map((filter) => [screenshot(filter)]),
+  filters.map((filter) => screenshot(filter, true)),
 ];
 
 export const browserExtensionsHobby: HobbyItem = {
