@@ -41,6 +41,7 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   "note-taking-web-app": [
     defineTechnology("Astro", SiAstro),
     defineTechnology("JavaScript", SiJavascript),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
     defineTechnology("CSS", FaCss3Alt),
   ],
   "connect-four-game": [

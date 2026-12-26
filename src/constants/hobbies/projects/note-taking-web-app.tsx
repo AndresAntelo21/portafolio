@@ -19,10 +19,10 @@ export const notesHobby: HobbyItem = {
     "Write notes, organize them with tags, and search by title, content, or tag. Archive notes to keep your workspace focused.",
   detailDescription: (
     <p>
-      I built Notes with Astro, JavaScript, and CSS, using Motion for
-      transitions. On desktop, the note list and editor sit side by side. On
-      mobile, each view gets the full screen. Notes and preferences stay in the
-      current browser through localStorage.
+      I built Notes with Astro, JavaScript, Tailwind CSS, and custom CSS, using
+      Motion for transitions. On desktop, the note list and editor sit side by
+      side. On mobile, each view gets the full screen. Notes and preferences
+      stay in the current browser through localStorage.
     </p>
   ),
   features: [
