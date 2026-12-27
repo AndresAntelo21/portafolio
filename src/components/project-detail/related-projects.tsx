@@ -25,13 +25,12 @@ export function RelatedProjects({
 
   return (
     <section
-      className={cn(
-        "rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-zinc-950/95 p-6 shadow-xl shadow-black/30 ring-1 ring-white/[0.05] md:p-8",
-        className,
-      )}
+      className={cn("mt-2 border-t border-white/10 pt-8 pb-8", className)}
+      aria-labelledby="related-projects"
     >
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2
+          id="related-projects"
           className={cn(
             "font-poppins text-sm font-semibold tracking-[0.24em] uppercase",
             accentClassName,
