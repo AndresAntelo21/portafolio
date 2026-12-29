@@ -12,19 +12,13 @@ export type ExperienceHeroProps = {
    * `var(--experience-hero-accent)` — use class `experience-hero-accent` on spans inside `description`.
    */
   accentColor: string;
-  /** Solid color at bottom of fade (match next section / page bg) */
-  fadeToColor?: string;
-  /** Hero band height as % of small viewport height */
-  viewportHeightSvh?: number;
   /** CSS `background-position` for the hero image (e.g. `center 28%` to show the frame higher). */
   backgroundPosition?: string;
 };
 
-const DEFAULT_FADE = "hsl(240 7% 6%)";
-
 /** Image + dim layer fade out toward the bottom (mask alpha). */
 const IMAGE_FADE_MASK =
-  "linear-gradient(to bottom, black 0%, black 32%, rgba(0,0,0,0.35) 55%, transparent 100%)";
+  "linear-gradient(to bottom, #000 0%, #000e 32%, #0008 60%, #0002 82%, transparent 100%)";
 
 export function ExperienceHero({
   backgroundImage,
@@ -33,12 +27,8 @@ export function ExperienceHero({
   titleLine2,
   description,
   accentColor,
-  fadeToColor = DEFAULT_FADE,
-  viewportHeightSvh = 75,
   backgroundPosition = "center center",
 }: ExperienceHeroProps) {
-  const bandHeight = `${viewportHeightSvh}svh`;
-
   const sectionStyle = {
     width: "100vw",
     marginLeft: "calc(50% - 50vw)",
@@ -49,20 +39,13 @@ export function ExperienceHero({
   return (
     <section className="font-poppins relative isolate" style={sectionStyle}>
       <div
-        className="relative flex w-full flex-col items-center justify-center overflow-hidden px-4 py-10 text-center sm:py-14"
-        style={{
-          height: bandHeight,
-          minHeight: bandHeight,
-          maxHeight: bandHeight,
-        }}
+        className="relative flex min-h-[clamp(18rem,40svh,23rem)] w-full flex-col items-center justify-center overflow-hidden px-4 py-6 text-center md:min-h-[clamp(11rem,min(25vw,43svh),28rem)]"
       >
         <div
-          className="absolute inset-0 w-full"
+          className="absolute inset-0 w-full [mask-size:100%_80%] md:[mask-size:100%_100%]"
           style={{
             WebkitMaskImage: IMAGE_FADE_MASK,
             maskImage: IMAGE_FADE_MASK,
-            WebkitMaskSize: "100% 100%",
-            maskSize: "100% 100%",
             WebkitMaskRepeat: "no-repeat",
             maskRepeat: "no-repeat",
           }}
@@ -77,13 +60,6 @@ export function ExperienceHero({
           />
           <div className="absolute inset-0 bg-black/45" />
         </div>
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: `linear-gradient(to bottom, transparent 0%, transparent 28%, ${fadeToColor} 100%)`,
-          }}
-          aria-hidden
-        />
 
         <div className="relative z-10 flex w-full flex-col items-center gap-4 md:gap-5">
           {badgeIcon}
