@@ -19,28 +19,10 @@ import { cn } from "@/lib/utils";
 
 const DESKTOP_SLIDES_PER_PAGE = 3;
 const MOBILE_SLIDE_BASIS = "basis-[80%] md:basis-[calc(50%-0.5rem)]";
-const MOBILE_PREVIOUS_PEEK_RATIO = 0.07;
 const SCROLL_DURATION_MS = 32;
 
 const desktopNavClassName =
   "top-1/2 z-20 hidden size-10 -translate-y-1/2 rounded-full border-white/15 bg-zinc-950/90 text-white shadow-lg shadow-black/40 backdrop-blur-sm hover:bg-zinc-900 hover:text-white disabled:pointer-events-none disabled:opacity-30 lg:inline-flex";
-
-function getMobileSlideAlign(
-  viewSize: number,
-  snapSize: number,
-  index: number,
-  lastIndex: number,
-) {
-  if (index === 0) {
-    return 0;
-  }
-
-  if (index === lastIndex) {
-    return viewSize - snapSize;
-  }
-
-  return Math.round(viewSize * MOBILE_PREVIOUS_PEEK_RATIO);
-}
 
 function subscribeLgViewport(onStoreChange: () => void) {
   const mq = window.matchMedia("(min-width: 1024px)");
@@ -81,7 +63,6 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
   const [api, setApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [snapCount, setSnapCount] = useState(items.length);
-  const lastSlideIndex = items.length - 1;
 
   const onSelect = useCallback((carouselApi: CarouselApi | undefined) => {
     if (!carouselApi) return;
@@ -91,23 +72,17 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
 
   const carouselOpts = useMemo(
     () => ({
-      align: isLg
-        ? ("start" as const)
-        : (viewSize: number, snapSize: number, index: number) =>
-            getMobileSlideAlign(viewSize, snapSize, index, lastSlideIndex),
+      align: "center" as const,
       breakpoints: {
-        "(min-width: 768px) and (max-width: 1023px)": {
-          align: "start" as const,
-          containScroll: "trimSnaps" as const,
-        },
+        "(min-width: 768px)": { align: "start" as const },
       },
       loop: false,
-      containScroll: isLg ? ("trimSnaps" as const) : ("keepSnaps" as const),
+      containScroll: "trimSnaps" as const,
       dragFree: false,
       duration: SCROLL_DURATION_MS,
       slidesToScroll: isLg ? DESKTOP_SLIDES_PER_PAGE : 1,
     }),
-    [isLg, lastSlideIndex],
+    [isLg],
   );
 
   useEffect(() => {
@@ -135,9 +110,7 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
     <Carousel
       setApi={setApi}
       opts={carouselOpts}
-      viewportClassName={
-        isLg ? undefined : "box-border px-4 md:overflow-visible md:px-0"
-      }
+      viewportClassName="box-border px-4 md:px-0"
       className="w-full"
       aria-label={ariaLabel}
     >
@@ -149,16 +122,11 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
               !isLg && "-mx-4 w-[calc(100%+2rem)] md:mx-0 md:w-full",
             )}
           >
-            <CarouselContent className={cn(isLg ? "-ml-4" : "!-ml-0 md:gap-4")}>
-              {items.map((item, index) => (
+            <CarouselContent className={isLg ? "-ml-4" : "!-ml-0 gap-4"}>
+              {items.map((item) => (
                 <CarouselItem
                   key={item.id}
-                  className={cn(
-                    isLg && "basis-1/3 pl-4",
-                    !isLg && MOBILE_SLIDE_BASIS,
-                    !isLg && index === 0 && "!pl-0",
-                    !isLg && index > 0 && "pl-4 md:pl-0",
-                  )}
+                  className={isLg ? "basis-1/3 pl-4" : cn(MOBILE_SLIDE_BASIS, "!pl-0")}
                 >
                   {renderSlide(item)}
                 </CarouselItem>
@@ -202,7 +170,7 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
                   aria-label={getSlideAriaLabel(item, index)}
                   aria-selected={isActive}
                   className={cn(
-                    "h-2 rounded-full transition-all duration-300",
+                    "relative h-2 rounded-full transition-all duration-300 after:absolute after:-inset-y-4 after:-inset-x-2 after:content-['']",
                     isActive
                       ? "bg-blue-primary w-6"
                       : "w-2 bg-white/30 hover:bg-white/50",

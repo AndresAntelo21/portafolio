@@ -8,6 +8,8 @@ interface ExperienceCardProps {
   isUnderConstruction?: boolean;
   constructionMessage?: string;
   animationIndex?: number;
+  companyName?: string;
+  animated?: boolean;
 }
 
 const getCardMotion = (animationIndex: number) => ({
@@ -28,6 +30,8 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
   isUnderConstruction = false,
   constructionMessage = "Portfolio under construction",
   animationIndex = 0,
+  companyName,
+  animated = true,
 }) => {
   const [preview, setPreview] = useState<"idle" | "loading" | "ready">("idle");
   const handleRedirect = () => {
@@ -37,15 +41,15 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
   };
 
   return (
-    <motion.div {...getCardMotion(animationIndex)}>
+    <motion.div {...(animated ? getCardMotion(animationIndex) : {})}>
       <div
         role={linkUrl && !isUnderConstruction ? "link" : undefined}
         tabIndex={linkUrl && !isUnderConstruction ? 0 : undefined}
         onKeyDown={linkUrl && !isUnderConstruction ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleRedirect(); } } : undefined}
-        aria-label={linkUrl && !isUnderConstruction ? "View work experience details" : "Portfolio under construction"}
-        className={`transform transition-transform duration-300 hover:scale-105 ${linkUrl && !isUnderConstruction ? 'cursor-pointer' : 'cursor-not-allowed'}`}
+        aria-label={linkUrl && !isUnderConstruction ? `View work experience at ${companyName ?? "company"}` : "Portfolio under construction"}
+        className={`${animated ? "transform transition-transform duration-300 hover:scale-105" : ""} ${linkUrl && !isUnderConstruction ? 'cursor-pointer' : 'cursor-not-allowed'}`}
         onPointerEnter={(event) => {
-          if (event.pointerType !== "touch" && !isUnderConstruction && preview === "idle") {
+          if (animated && event.pointerType !== "touch" && !isUnderConstruction && preview === "idle") {
             setPreview("loading");
           }
         }}
@@ -60,7 +64,7 @@ export const ExperienceCard: React.FC<ExperienceCardProps> = ({
             alt="Experience Image"
             className="image-placeholder h-full w-full object-cover"
           />
-          {preview !== "idle" && (
+          {animated && preview !== "idle" && (
             <img
               src={hoverImageSrc}
               alt=""
