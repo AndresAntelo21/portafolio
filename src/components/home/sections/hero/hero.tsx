@@ -116,8 +116,8 @@ export const Hero = () => {
               containerWidth="300px"
               imageHeight="300px"
               imageWidth="300px"
-              rotateAmplitude={12}
-              scaleOnHover={1.05}
+              rotateAmplitude={0}
+              scaleOnHover={1}
               showMobileWarning={false}
               showTooltip={true}
               displayOverlayContent={true}
