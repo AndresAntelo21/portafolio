@@ -129,7 +129,7 @@ export const Hero = () => {
                     e.stopPropagation();
                     setMinecraftCard((open) => !open);
                   }}
-                  className="font-minecraft m-0 inline-flex h-auto min-h-0 cursor-pointer items-center border-0 bg-transparent p-0 text-[10px] [line-height:1] leading-none font-semibold whitespace-nowrap"
+                  className="font-minecraft relative m-0 inline-flex h-auto min-h-0 cursor-pointer items-center border-0 bg-transparent p-0 text-[10px] [line-height:1] leading-none font-semibold whitespace-nowrap after:absolute after:-inset-x-4 after:-inset-y-5 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   Andres Antelo
                 </button>
