@@ -6,7 +6,7 @@ import type { Plugin } from "vite";
 const routes = {
   "/": "/hero/me-background.webp",
   "/projects": "/section-heroes/projects.webp",
-  "/hobbies": "/section-heroes/challenges-v2.webp",
+  "/hobbies": "/section-heroes/challenges-v3.webp",
   "/work-experience": "/section-heroes/experience.webp",
   "/certificados": "/section-heroes/certificates.webp",
 };
