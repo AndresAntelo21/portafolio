@@ -2,12 +2,12 @@ import type { HobbyItem } from "@/constants/hobbies";
 
 const icons: Partial<Record<HobbyItem["id"], string>> = {
   "audiophile-ecommerce": "audiophile.svg",
-  "age-calculator-app": "frontend-mentor.png",
+  "age-calculator-app": "age-calculator-app.svg",
   "browser-extensions-manager-ui": "browser-extensions-manager-ui.ico",
   "connect-four-game": "connect-four-game.svg",
   "note-taking-web-app": "note-taking-web-app.svg",
   "space-tourism-multi-page-website": "space-tourism-multi-page-website.svg",
-  "tech-conference-site": "frontend-mentor.png",
+  "tech-conference-site": "tech-conference-site.svg",
 };
 
 export function ChallengeIcon({ id }: Pick<HobbyItem, "id">) {
