@@ -26,8 +26,8 @@ const sections = [
   { to: "/", label: "Home" },
   { to: "/work-experience", label: "Experience" },
   { to: "/projects", label: "Projects" },
-  { to: "/certificados", label: "Certificates" },
   { to: "/hobbies", label: "Frontend Challenges" },
+  { to: "/certificados", label: "Certificates" },
 ];
 
 function currentSection(path: string) {

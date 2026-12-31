@@ -15,8 +15,8 @@ export const Home = () => {
         <WorkExperience />
         <Tools />
         <Projects />
-        <Certificados />
         <SideProjects />
+        <Certificados />
       </main>
     </>
   );
