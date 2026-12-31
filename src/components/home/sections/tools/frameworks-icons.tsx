@@ -20,13 +20,13 @@ const InfiniteCarousel = ({
             transform: translateX(0);
           }
           100% {
-            transform: translateX(-33.333%);
+            transform: translateX(calc(-33.333% - 2.667px));
           }
         }
         
         @keyframes scroll-right {
           0% {
-            transform: translateX(-33.333%);
+            transform: translateX(calc(-33.333% - 2.667px));
           }
           100% {
             transform: translateX(0);
@@ -53,8 +53,8 @@ const InfiniteCarousel = ({
             >
               <img
                 src={imageSrc}
-                alt={`circle ${index}`}
-                className="h-full w-full object-cover object-center"
+                alt={imageSrc.split("/").pop()?.replace(/\.svg$/i, "") ?? ""}
+                className="h-full w-full object-contain object-center"
               />
             </div>
           ))}
@@ -65,8 +65,9 @@ const InfiniteCarousel = ({
 };
 
 export const CircleGrid: React.FC<CircleGridProps> = ({ images }) => {
-  const firstRowImages = images.slice(0, 7);
-  const secondRowImages = images.slice(7);
+  const midpoint = Math.ceil(images.length / 2);
+  const firstRowImages = images.slice(0, midpoint);
+  const secondRowImages = images.slice(midpoint);
 
   return (
     <div className="flex flex-col items-center gap-2 w-full">
@@ -77,7 +78,7 @@ export const CircleGrid: React.FC<CircleGridProps> = ({ images }) => {
       </div>
 
       {/* Versión desktop sin carrusel */}
-      <div className="hidden lg:flex justify-center gap-4 pl-15">
+      <div className="hidden lg:flex justify-center flex-wrap gap-4">
         {firstRowImages.map((imageSrc, index) => (
           <div
             key={`first-desktop-${index}`}
@@ -85,8 +86,8 @@ export const CircleGrid: React.FC<CircleGridProps> = ({ images }) => {
           >
             <img
               src={imageSrc}
-              alt={`circle ${index}`}
-              className="h-full w-full object-cover object-center"
+              alt={imageSrc.split("/").pop()?.replace(/\.svg$/i, "") ?? ""}
+              className="h-full w-full object-contain object-center"
             />
           </div>
         ))}
@@ -101,7 +102,7 @@ export const CircleGrid: React.FC<CircleGridProps> = ({ images }) => {
           </div>
 
           {/* Versión desktop sin carrusel */}
-          <div className="hidden lg:flex justify-center gap-4">
+          <div className="hidden lg:flex justify-center flex-wrap gap-4">
             {secondRowImages.map((imageSrc, index) => (
               <div
                 key={`second-desktop-${index}`}
@@ -109,8 +110,8 @@ export const CircleGrid: React.FC<CircleGridProps> = ({ images }) => {
               >
                 <img
                   src={imageSrc}
-                  alt={`circle ${index + 7}`}
-                  className="h-full w-full object-cover object-center"
+                  alt={imageSrc.split("/").pop()?.replace(/\.svg$/i, "") ?? ""}
+                  className="h-full w-full object-contain object-center"
                 />
               </div>
             ))}
