@@ -3,7 +3,7 @@ type SectionCollageProps = {
 };
 
 export function SectionCollage({ section }: SectionCollageProps) {
-  const path = `/section-heroes/${section}.webp`;
+  const path = `/section-heroes/${section === "challenges" ? "challenges-v2" : section}.webp`;
   return (
     <div
       aria-hidden="true"
