@@ -29,7 +29,7 @@ export const HOBBY_ITEMS: HobbyItem[] = [
   techConferenceHobby,
   ageCalculatorAppHobby,
   browserExtensionsHobby,
-].sort((a, b) => levelOrder[a.level] - levelOrder[b.level]);
+].sort((a, b) => levelOrder[b.level] - levelOrder[a.level]);
 
 export function getHobbyById(hobbyId: string | undefined) {
   return HOBBY_ITEMS.find((hobby) => hobby.id === hobbyId);
