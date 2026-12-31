@@ -3,6 +3,7 @@ import { notesHobby } from "@/constants/hobbies/projects/note-taking-web-app";
 import { audiophileHobby } from "@/constants/hobbies/projects/audiophile-ecommerce";
 import type { CSSProperties } from "react";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
+import type { HobbyProjectLevel } from "@/constants/hobby-project-level";
 import { connectFourHobby } from "@/constants/hobbies/projects/connect-four-game";
 import { spaceTourismHobby } from "@/constants/hobbies/projects/space-tourism";
 import { techConferenceHobby } from "@/constants/hobbies/projects/tech-conference-site";
@@ -10,6 +11,14 @@ import { ageCalculatorAppHobby } from "@/constants/hobbies/projects/age-calculat
 import { browserExtensionsHobby } from "@/constants/hobbies/projects/browser-extensions-manager-ui";
 
 export type { HobbyItem } from "@/constants/hobbies/hobby-types";
+
+const levelOrder: Record<HobbyProjectLevel, number> = {
+  newbie: 0,
+  junior: 1,
+  intermediate: 2,
+  advanced: 3,
+  guru: 4,
+};
 
 export const HOBBY_ITEMS: HobbyItem[] = [
   urlShorteningApiLandingHobby,
@@ -20,7 +29,7 @@ export const HOBBY_ITEMS: HobbyItem[] = [
   techConferenceHobby,
   ageCalculatorAppHobby,
   browserExtensionsHobby,
-];
+].sort((a, b) => levelOrder[a.level] - levelOrder[b.level]);
 
 export function getHobbyById(hobbyId: string | undefined) {
   return HOBBY_ITEMS.find((hobby) => hobby.id === hobbyId);
