@@ -1,3 +1,4 @@
+import { urlShorteningApiLandingHobby } from "@/constants/hobbies/projects/url-shortening-api-landing";
 import { notesHobby } from "@/constants/hobbies/projects/note-taking-web-app";
 import { audiophileHobby } from "@/constants/hobbies/projects/audiophile-ecommerce";
 import type { CSSProperties } from "react";
@@ -11,6 +12,7 @@ import { browserExtensionsHobby } from "@/constants/hobbies/projects/browser-ext
 export type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
 export const HOBBY_ITEMS: HobbyItem[] = [
+  urlShorteningApiLandingHobby,
   audiophileHobby,
   notesHobby,
   connectFourHobby,

@@ -80,7 +80,7 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   ],
   "url-shortening-api-landing": [
     defineTechnology("React", FaReact),
-    defineTechnology("TypeScript", SiTypescript),
+    defineTechnology("JavaScript", SiJavascript),
     defineTechnology("Tailwind CSS", SiTailwindcss),
     defineTechnology("Vite", SiVite),
   ],
