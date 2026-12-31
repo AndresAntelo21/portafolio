@@ -3,6 +3,7 @@ import { FaCss3Alt, FaReact } from "react-icons/fa";
 import {
   SiAstro,
   SiJavascript,
+  SiNextdotjs,
   SiReactrouter,
   SiTailwindcss,
   SiTypescript,
@@ -11,6 +12,7 @@ import {
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "audiophile-ecommerce"
   | "note-taking-web-app"
   | "connect-four-game"
   | "space-tourism-multi-page-website"
@@ -38,6 +40,12 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "audiophile-ecommerce": [
+    defineTechnology("Next.js", SiNextdotjs),
+    defineTechnology("React", FaReact),
+    defineTechnology("TypeScript", SiTypescript),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
+  ],
   "note-taking-web-app": [
     defineTechnology("Astro", SiAstro),
     defineTechnology("JavaScript", SiJavascript),

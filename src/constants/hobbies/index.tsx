@@ -1,4 +1,5 @@
 import { notesHobby } from "@/constants/hobbies/projects/note-taking-web-app";
+import { audiophileHobby } from "@/constants/hobbies/projects/audiophile-ecommerce";
 import type { CSSProperties } from "react";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
 import { connectFourHobby } from "@/constants/hobbies/projects/connect-four-game";
@@ -10,6 +11,7 @@ import { browserExtensionsHobby } from "@/constants/hobbies/projects/browser-ext
 export type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
 export const HOBBY_ITEMS: HobbyItem[] = [
+  audiophileHobby,
   notesHobby,
   connectFourHobby,
   spaceTourismHobby,
