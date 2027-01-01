@@ -14,6 +14,7 @@ import {
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "hangman-game"
   | "mood-tracker"
   | "weather-now"
   | "audiophile-ecommerce"
@@ -44,6 +45,12 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "hangman-game": [
+    defineTechnology("Astro", SiAstro),
+    defineTechnology("JavaScript", SiJavascript),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
+    defineTechnology("Vite", SiVite),
+  ],
   "mood-tracker": [
     defineTechnology("React", FaReact),
     defineTechnology("Tailwind CSS", SiTailwindcss),
