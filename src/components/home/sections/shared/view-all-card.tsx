@@ -15,11 +15,11 @@ export function ViewAllCard({
       ? "Explore my certificates and the skills I have developed along the way."
       : to === "/hobbies"
         ? "Explore more challenges and the ideas behind each build."
-        : "Explore more projects, their technologies and the work behind them.";
+        : "Explore more projects and their technologies.";
   return (
     <Link
       to={to}
-      className="group focus-visible:outline-blue-primary flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-zinc-950/90 transition hover:-translate-y-1.5 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="group focus-visible:outline-blue-primary flex h-full min-h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-zinc-950/90 transition hover:-translate-y-1.5 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       <span
         className={`relative aspect-[16/10] min-h-[200px] w-full shrink-0 overflow-hidden bg-zinc-900 ${to === "/certificados" ? "" : "lg:aspect-[16/11]"}`}
@@ -38,22 +38,21 @@ export function ViewAllCard({
         <span className="text-blue-primary text-sm font-semibold">
           Explore more
         </span>
-        <span className="text-lg font-bold text-white">{label}</span>
-        <span
-          className={
-            to === "/certificados"
-              ? "text-sm leading-relaxed text-white/70"
-              : "rounded-lg border border-white/[0.06] bg-black/30 p-3.5 text-sm leading-relaxed text-white/80"
-          }
-        >
-          {description}
-        </span>
-        <span className="text-blue-primary mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold">
-          View collection
+        <span className="inline-flex items-center gap-2 text-lg font-bold text-white">
+          {label}
           <ArrowRight
             className="size-4 transition group-hover:translate-x-1"
             aria-hidden="true"
           />
+        </span>
+        <span
+          className={
+            to === "/certificados"
+              ? "text-sm leading-relaxed text-white/70"
+              : "line-clamp-2 min-h-[4.875rem] rounded-lg border border-white/[0.06] bg-black/30 p-3.5 text-sm leading-relaxed text-white/80"
+          }
+        >
+          {description}
         </span>
       </span>
     </Link>

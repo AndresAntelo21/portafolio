@@ -80,11 +80,11 @@ export const Projects: React.FC<ProjectsProps> = ({ className }) => {
       >
         {!isStandalonePage ? (
           <>
-            <div className="hidden lg:grid lg:grid-cols-3 lg:gap-6">
+            <div className="hidden lg:grid lg:auto-rows-fr lg:grid-cols-3 lg:gap-6">
               {visibleEntries.map(({ id, ...cardProps }, index) => (
                 <motion.div
                   key={`${page}-${id}`}
-                  className="min-h-0"
+                  className="h-full min-h-0"
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
@@ -97,11 +97,13 @@ export const Projects: React.FC<ProjectsProps> = ({ className }) => {
                 </motion.div>
               ))}
               {HOME_PROJECT_ENTRIES.length > 5 && (
-                <ViewAllCard
-                  to="/projects"
-                  label="View all projects"
-                  image="/section-heroes/projects.webp"
-                />
+                <div className="h-full">
+                  <ViewAllCard
+                    to="/projects"
+                    label="View all projects"
+                    image="/section-heroes/projects.webp"
+                  />
+                </div>
               )}
             </div>
 

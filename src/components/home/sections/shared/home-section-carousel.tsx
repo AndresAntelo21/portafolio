@@ -113,6 +113,55 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
     };
   }, [api]);
 
+  useEffect(() => {
+    if (!api) return;
+
+    const root = api.rootNode();
+    const slides = Array.from(
+      root.querySelectorAll<HTMLElement>(
+        '[role="group"][aria-roledescription="slide"]',
+      ),
+    );
+
+    if (slides.length === 0) return;
+
+    let frame = 0;
+    const syncSlideHeights = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        slides.forEach((slide) => {
+          slide.style.height = "";
+        });
+
+        const maxHeight = Math.max(
+          ...slides.map((slide) => slide.getBoundingClientRect().height),
+        );
+
+        slides.forEach((slide) => {
+          slide.style.height = `${maxHeight}px`;
+        });
+      });
+    };
+
+    const observers = slides.map((slide) => {
+      const observer = new ResizeObserver(syncSlideHeights);
+      observer.observe(slide);
+      return observer;
+    });
+
+    syncSlideHeights();
+    window.addEventListener("resize", syncSlideHeights);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observers.forEach((observer) => observer.disconnect());
+      window.removeEventListener("resize", syncSlideHeights);
+      slides.forEach((slide) => {
+        slide.style.height = "";
+      });
+    };
+  }, [api, items.length]);
+
   if (items.length === 0) {
     return null;
   }
@@ -134,15 +183,15 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
             )}
           >
             <CarouselContent
-              className="will-change-transform gap-4 !-ml-0"
+              className="items-stretch will-change-transform gap-4 !-ml-0"
             >
               {items.map((item) => (
                 <CarouselItem
                   key={item.id}
                   className={
                     isLg
-                      ? "basis-[calc((100%-2rem)/3)] !pl-0"
-                      : cn(MOBILE_SLIDE_BASIS, "!pl-0")
+                      ? "basis-[calc((100%-2rem)/3)] !pl-0 [&>*]:h-full"
+                      : cn(MOBILE_SLIDE_BASIS, "!pl-0 [&>*]:h-full")
                   }
                 >
                   {renderSlide(item)}
