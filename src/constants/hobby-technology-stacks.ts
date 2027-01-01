@@ -3,15 +3,18 @@ import { FaCss3Alt, FaReact } from "react-icons/fa";
 import {
   SiAstro,
   SiJavascript,
+  SiNestjs,
   SiNextdotjs,
   SiReactrouter,
   SiTailwindcss,
+  SiSupabase,
   SiTypescript,
   SiVite,
 } from "react-icons/si";
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
 export type HobbyTechnologyStackId =
+  | "mood-tracker"
   | "weather-now"
   | "audiophile-ecommerce"
   | "note-taking-web-app"
@@ -41,6 +44,12 @@ export const HOBBY_TECHNOLOGY_STACKS: Record<
   HobbyTechnologyStackId,
   HobbyTechnologyDefinition[]
 > = {
+  "mood-tracker": [
+    defineTechnology("React", FaReact),
+    defineTechnology("Tailwind CSS", SiTailwindcss),
+    defineTechnology("Nest.js", SiNestjs),
+    defineTechnology("Supabase", SiSupabase),
+  ],
   "weather-now": [
     defineTechnology("React", FaReact),
     defineTechnology("TypeScript", SiTypescript),

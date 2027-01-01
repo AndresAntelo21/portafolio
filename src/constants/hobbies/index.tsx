@@ -1,4 +1,5 @@
 import { weatherNowHobby } from "@/constants/hobbies/projects/weather-now";
+import { moodTrackerHobby } from "@/constants/hobbies/projects/mood-tracker";
 import { urlShorteningApiLandingHobby } from "@/constants/hobbies/projects/url-shortening-api-landing";
 import { notesHobby } from "@/constants/hobbies/projects/note-taking-web-app";
 import { audiophileHobby } from "@/constants/hobbies/projects/audiophile-ecommerce";
@@ -22,6 +23,7 @@ const levelOrder: Record<HobbyProjectLevel, number> = {
 };
 
 export const HOBBY_ITEMS: HobbyItem[] = [
+  moodTrackerHobby,
   weatherNowHobby,
   urlShorteningApiLandingHobby,
   audiophileHobby,

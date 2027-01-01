@@ -1,6 +1,7 @@
 import type { HobbyItem } from "@/constants/hobbies";
 
 const icons: Partial<Record<HobbyItem["id"], string>> = {
+  "mood-tracker": "mood-tracker.svg",
   "weather-now": "weather-now.svg",
   "url-shortening-api-landing": "url-shortening-api-landing.svg",
   "audiophile-ecommerce": "audiophile.svg",

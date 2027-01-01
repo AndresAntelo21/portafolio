@@ -20,6 +20,7 @@ export const PROJECT_TOOL_ICON_BY_TITLE: Record<string, string> = {
   Node: "/tools/node.svg",
   "Node.js": "/tools/node-js.svg",
   "Nest.js": "/tools/Nest.js.svg",
+  Supabase: "/tools/supabase.svg",
   "React Router": "/tools/react-router.svg",
   "Payload CMS": "/tools/payload.svg",
   "Next.js": "/tools/nextjs.svg",
