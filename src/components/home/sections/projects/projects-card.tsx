@@ -52,7 +52,7 @@ export function ProjectCard({
     <article
       className={cn(
         "group flex flex-col gap-5",
-        "lg:h-full lg:flex-col lg:gap-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-white/[0.08] lg:bg-gradient-to-b lg:from-white/[0.06] lg:to-zinc-950/90 lg:ring-1 lg:shadow-xl lg:shadow-black/40 lg:ring-white/[0.05] lg:transition-all lg:duration-300 lg:hover:-translate-y-1.5 lg:hover:border-white/[0.14] lg:hover:shadow-2xl lg:hover:shadow-black/55",
+        "lg:h-full lg:flex-col lg:gap-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-white/[0.08] lg:bg-gradient-to-b lg:from-white/[0.06] lg:to-zinc-950/90 lg:shadow-xl lg:shadow-black/40 lg:transition-all lg:duration-300 lg:hover:-translate-y-1.5 lg:hover:border-white/[0.14] lg:hover:shadow-2xl lg:hover:shadow-black/55",
         className,
       )}
     >
@@ -140,7 +140,7 @@ export function ProjectCard({
             <div
               className={cn(
                 "text-sm leading-relaxed text-white/90 sm:text-[0.9375rem] sm:leading-relaxed lg:text-[0.9375rem] lg:leading-relaxed",
-                "lg:line-clamp-4 lg:text-[0.8125rem]",
+                "line-clamp-2 lg:text-[0.8125rem]",
               )}
             >
               {description}
@@ -149,8 +149,8 @@ export function ProjectCard({
         </div>
         <ul
           className={cn(
-            "flex flex-wrap items-center gap-4 gap-y-3 text-2xl text-white/90",
-            "lg:mt-auto lg:justify-start lg:gap-2.5 lg:gap-y-2 lg:pt-2 lg:text-xl",
+            "flex flex-nowrap items-center gap-4 text-2xl whitespace-nowrap text-white/90",
+            "lg:mt-auto lg:justify-start lg:gap-2.5 lg:pt-2 lg:text-xl",
           )}
           aria-label={technologiesAriaLabel}
         >

@@ -47,7 +47,7 @@ export const CertificadoCard = ({
   const platformStyle = platformStyles[platform];
 
   const cardBody = (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-zinc-950/90 shadow-xl shadow-black/40 ring-1 ring-white/[0.05] transition-all duration-300 hover:-translate-y-1.5 hover:border-white/[0.14] hover:shadow-2xl hover:shadow-black/55">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-zinc-950/90 transition-all duration-300 hover:-translate-y-1.5 hover:border-white/[0.14]">
         <a
           href={url}
           target="_blank"

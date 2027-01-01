@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/pagination";
 import { cn } from "@/lib/utils";
 import { ViewAllCard } from "../shared/view-all-card";
+import { HomeSectionCarousel } from "../shared/home-section-carousel";
 
 interface ProjectsProps {
   className?: string;
@@ -77,30 +78,80 @@ export const Projects: React.FC<ProjectsProps> = ({ className }) => {
         ref={cardsTopRef}
         className="scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] lg:scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]"
       >
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
-          {visibleEntries.map(({ id, ...cardProps }, index) => (
-            <motion.div
-              key={`${page}-${id}`}
-              className="min-h-0"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.4,
-                delay: index * 0.07,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-            >
-              <ProjectCard {...cardProps} className="h-full" />
-            </motion.div>
-          ))}
-          {!isStandalonePage && HOME_PROJECT_ENTRIES.length > 5 && (
-            <ViewAllCard
-              to="/projects"
-              label="View all projects"
-              image="/section-heroes/projects.webp"
-            />
-          )}
-        </div>
+        {!isStandalonePage ? (
+          <>
+            <div className="hidden lg:grid lg:grid-cols-3 lg:gap-6">
+              {visibleEntries.map(({ id, ...cardProps }, index) => (
+                <motion.div
+                  key={`${page}-${id}`}
+                  className="min-h-0"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.07,
+                    ease: [0.25, 0.46, 0.45, 0.94],
+                  }}
+                >
+                  <ProjectCard {...cardProps} className="h-full" />
+                </motion.div>
+              ))}
+              {HOME_PROJECT_ENTRIES.length > 5 && (
+                <ViewAllCard
+                  to="/projects"
+                  label="View all projects"
+                  image="/section-heroes/projects.webp"
+                />
+              )}
+            </div>
+
+            <div className="lg:hidden">
+              <HomeSectionCarousel
+                items={[
+                  ...visibleEntries,
+                  ...(HOME_PROJECT_ENTRIES.length > 5
+                    ? [{ id: "view-all" as const }]
+                    : []),
+                ]}
+                ariaLabel="Projects carousel"
+                getSlideAriaLabel={(entry, index) =>
+                  "to" in entry
+                    ? `Go to project ${index + 1}: ${entry.previewAriaLabel}`
+                    : "View all projects"
+                }
+                renderSlide={(entry) =>
+                  "to" in entry ? (
+                    <ProjectCard {...entry} className="h-full" />
+                  ) : (
+                    <ViewAllCard
+                      to="/projects"
+                      label="View all projects"
+                      image="/section-heroes/projects.webp"
+                    />
+                  )
+                }
+              />
+            </div>
+          </>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
+            {visibleEntries.map(({ id, ...cardProps }, index) => (
+              <motion.div
+                key={`${page}-${id}`}
+                className="min-h-0"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.07,
+                  ease: [0.25, 0.46, 0.45, 0.94],
+                }}
+              >
+                <ProjectCard {...cardProps} className="h-full" />
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
 
       {isStandalonePage && totalPages > 1 ? (

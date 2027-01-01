@@ -19,10 +19,10 @@ export function ViewAllCard({
   return (
     <Link
       to={to}
-      className="group focus-visible:outline-blue-primary flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-zinc-950/90 ring-1 shadow-xl shadow-black/40 ring-white/[0.05] transition hover:-translate-y-1.5 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="group focus-visible:outline-blue-primary flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.06] to-zinc-950/90 transition hover:-translate-y-1.5 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       <span
-        className={`relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-zinc-900 ${to === "/certificados" ? "" : "lg:aspect-[16/11]"}`}
+        className={`relative aspect-[16/10] min-h-[200px] w-full shrink-0 overflow-hidden bg-zinc-900 ${to === "/certificados" ? "" : "lg:aspect-[16/11]"}`}
       >
         <img
           src={image}
