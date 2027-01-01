@@ -3,7 +3,11 @@
 
 @theme inline {
   --color-challenge: var(--challenge-accent);
-  --color-challenge-text: color-mix(in srgb, var(--challenge-accent) 75%, white);
+  --color-challenge-text: color-mix(
+    in srgb,
+    var(--challenge-accent) 75%,
+    white
+  );
 }
 
 /* Avoid horizontal scrollbar when full-bleed sections use 100vw inside a max-width main. */
@@ -20,10 +24,15 @@ html {
 @plugin "tailwindcss-animate";
 
 @custom-variant dark (&:is(.dark *));
-@import '@fontsource/preahvihear';
+@import "@fontsource/preahvihear";
 
 :root {
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    "Poppins",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -73,7 +82,7 @@ html {
   --alegreya: "Alegreya";
   --font-montserrat: "Montserrat", sans-serif;
   --font-inter: "Inter", system-ui, sans-serif;
-  --opaque:hsl(266 27%, 15%);
+  --opaque: hsl(266 27%, 15%);
 
   --blue-primary: hsl(204 100% 42%);
   --unison: #2d56a4;
@@ -84,16 +93,16 @@ html {
   --legrafica: #4700d5;
   --fondo: hsl(240 7% 6%);
   /* Project text / accent colors */
-  --project-umana-gradient: linear-gradient(90deg, #6A2BE4, #FF00B7);
-  --project-gng: #E9E8E4;
-  --project-cbc: #014D9C;
-  --project-revolt: #11CCC1;
-  --project-movilidad: #5381B2;
-  --project-vado: #3390FF;
-  --project-easysales: #FF8801;
-  --project-washaut: #1F3D7C;
-  --project-maggiore: #2B647D;
-  --project-sendero: #32C2B1;
+  --project-umana-gradient: linear-gradient(90deg, #6a2be4, #ff00b7);
+  --project-gng: #e9e8e4;
+  --project-cbc: #014d9c;
+  --project-revolt: #11ccc1;
+  --project-movilidad: #5381b2;
+  --project-vado: #3390ff;
+  --project-easysales: #ff8801;
+  --project-washaut: #1f3d7c;
+  --project-maggiore: #2b647d;
+  --project-sendero: #32c2b1;
 }
 
 /* Project utility text classes */
@@ -104,15 +113,33 @@ html {
   color: transparent;
   font-weight: 600;
 }
-.text-gng { color: var(--project-gng); }
-.text-cbc { color: var(--project-cbc); }
-.text-revolt { color: var(--project-revolt); }
-.text-movilidad { color: var(--project-movilidad); }
-.text-vado { color: var(--project-vado); }
-.text-easysales { color: var(--project-easysales); }
-.text-washaut { color: var(--project-washaut); }
-.text-maggiore { color: var(--project-maggiore); }
-.text-sendero { color: var(--project-sendero); }
+.text-gng {
+  color: var(--project-gng);
+}
+.text-cbc {
+  color: var(--project-cbc);
+}
+.text-revolt {
+  color: var(--project-revolt);
+}
+.text-movilidad {
+  color: var(--project-movilidad);
+}
+.text-vado {
+  color: var(--project-vado);
+}
+.text-easysales {
+  color: var(--project-easysales);
+}
+.text-washaut {
+  color: var(--project-washaut);
+}
+.text-maggiore {
+  color: var(--project-maggiore);
+}
+.text-sendero {
+  color: var(--project-sendero);
+}
 
 .dark {
   --background: oklch(0.145 0 0);
@@ -148,16 +175,16 @@ html {
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
   /* Project text / accent colors (dark mode mirrors light mode) */
-  --project-umana-gradient: linear-gradient(90deg, #6A2BE4, #FF00B7);
-  --project-gng: #E9E8E4;
-  --project-cbc: #014D9C;
-  --project-revolt: #11CCC1;
-  --project-movilidad: #5381B2;
-  --project-vado: #3390FF;
-  --project-easysales: #FF8801;
-  --project-washaut: #1F3D7C;
-  --project-maggiore: #2B647D;
-  --project-sendero: #32C2B1;
+  --project-umana-gradient: linear-gradient(90deg, #6a2be4, #ff00b7);
+  --project-gng: #e9e8e4;
+  --project-cbc: #014d9c;
+  --project-revolt: #11ccc1;
+  --project-movilidad: #5381b2;
+  --project-vado: #3390ff;
+  --project-easysales: #ff8801;
+  --project-washaut: #1f3d7c;
+  --project-maggiore: #2b647d;
+  --project-sendero: #32c2b1;
 }
 
 @theme inline {
@@ -198,25 +225,25 @@ html {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-/* Custom */
---font-poppins: "Poppins", sans-serif;
---font-alegreya: "Alegreya", sans-serif;
---font-montserrat: "Montserrat", sans-serif;
---font-inter: "Inter", system-ui, sans-serif;
---font-minecraft: "Mojangles", sans-serif;
+  /* Custom */
+  --font-poppins: "Poppins", sans-serif;
+  --font-alegreya: "Alegreya", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-minecraft: "Mojangles", sans-serif;
 
---color-opaque: var(--opaque);
---color-blue-primary: var(--blue-primary);
---color-unison: var(--unison);
---color-csipro: var(--csipro);
---color-telsoluciones: var(--telsoluciones);
---color-vincco: var(--vincco);
---color-vado: var(--vado);
---color-legrafica: var(--legrafica);
---color-fondo: var(--fondo);
+  --color-opaque: var(--opaque);
+  --color-blue-primary: var(--blue-primary);
+  --color-unison: var(--unison);
+  --color-csipro: var(--csipro);
+  --color-telsoluciones: var(--telsoluciones);
+  --color-vincco: var(--vincco);
+  --color-vado: var(--vado);
+  --color-legrafica: var(--legrafica);
+  --color-fondo: var(--fondo);
 
- --animate-move: move 5s linear infinite;
- 
+  --animate-move: move 5s linear infinite;
+
   @keyframes move {
     0% {
       transform: translateX(-200px);
@@ -225,19 +252,17 @@ html {
       transform: translateX(200px);
     }
   }
-
-
 }
 
 @font-face {
-    font-family: 'Mojangles';
-    src: url('/font/Mojangles.woff2') format('woff2'),
-        url('/font/Mojangles.woff') format('woff');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+  font-family: "Mojangles";
+  src:
+    url("/font/Mojangles.woff2") format("woff2"),
+    url("/font/Mojangles.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
-
 
 /* @layer base {
   * {
@@ -247,9 +272,9 @@ html {
     @apply bg-background text-foregr  ound;
   }  
 }   */
-  
-.swiper-pagination-bullet,  
-.swiper-pagination-bullet-active {  
+
+.swiper-pagination-bullet,
+.swiper-pagination-bullet-active {
   transition: all 0.3s ease !important;
 }
 
@@ -333,4 +358,13 @@ html {
 }
 .image-placeholder:not([data-loaded]) {
   background: linear-gradient(105deg, #14151a, #1e2028, #14151a);
+}
+
+/* Reduce expensive effects while the carousel is moving. */
+.carousel-scrolling article,
+.carousel-scrolling article *,
+.carousel-scrolling a,
+.carousel-scrolling a * {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
 }

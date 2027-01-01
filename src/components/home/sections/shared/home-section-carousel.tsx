@@ -17,9 +17,8 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 
-const DESKTOP_SLIDES_PER_PAGE = 3;
 const MOBILE_SLIDE_BASIS = "basis-[80%] md:basis-[calc(50%-0.5rem)]";
-const SCROLL_DURATION_MS = 32;
+const SCROLL_DURATION = 25;
 
 const desktopNavClassName =
   "top-1/2 z-20 hidden size-10 -translate-y-1/2 rounded-full border-white/15 bg-zinc-950/90 text-white shadow-lg shadow-black/40 backdrop-blur-sm hover:bg-zinc-900 hover:text-white disabled:pointer-events-none disabled:opacity-30 lg:inline-flex";
@@ -75,14 +74,16 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
       align: "center" as const,
       breakpoints: {
         "(min-width: 768px)": { align: "start" as const },
+        "(min-width: 1024px)": { slidesToScroll: 3 },
+        "(prefers-reduced-motion: reduce)": { duration: 0 },
       },
       loop: false,
       containScroll: "trimSnaps" as const,
       dragFree: false,
-      duration: SCROLL_DURATION_MS,
-      slidesToScroll: isLg ? DESKTOP_SLIDES_PER_PAGE : 1,
+      duration: SCROLL_DURATION,
+      slidesToScroll: 1,
     }),
-    [isLg],
+    [],
   );
 
   useEffect(() => {
@@ -99,8 +100,18 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
   }, [api, onSelect]);
 
   useEffect(() => {
-    api?.reInit();
-  }, [api, isLg]);
+    if (!api) return;
+    const root = api.rootNode();
+    const onScroll = () => root.classList.add("carousel-scrolling");
+    const onSettle = () => root.classList.remove("carousel-scrolling");
+    api.on("scroll", onScroll);
+    api.on("settle", onSettle);
+    return () => {
+      api.off("scroll", onScroll);
+      api.off("settle", onSettle);
+      onSettle();
+    };
+  }, [api]);
 
   if (items.length === 0) {
     return null;
@@ -110,7 +121,7 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
     <Carousel
       setApi={setApi}
       opts={carouselOpts}
-      viewportClassName="box-border px-4 md:px-0"
+      viewportClassName="box-border px-4 py-2 md:px-0"
       className="w-full"
       aria-label={ariaLabel}
     >
@@ -122,11 +133,17 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
               !isLg && "-mx-4 w-[calc(100%+2rem)] md:mx-0 md:w-full",
             )}
           >
-            <CarouselContent className={isLg ? "-ml-4" : "!-ml-0 gap-4"}>
+            <CarouselContent
+              className="will-change-transform gap-4 !-ml-0"
+            >
               {items.map((item) => (
                 <CarouselItem
                   key={item.id}
-                  className={isLg ? "basis-1/3 pl-4" : cn(MOBILE_SLIDE_BASIS, "!pl-0")}
+                  className={
+                    isLg
+                      ? "basis-[calc((100%-2rem)/3)] !pl-0"
+                      : cn(MOBILE_SLIDE_BASIS, "!pl-0")
+                  }
                 >
                   {renderSlide(item)}
                 </CarouselItem>
@@ -170,7 +187,7 @@ export function HomeSectionCarousel<TItem extends { id: string }>({
                   aria-label={getSlideAriaLabel(item, index)}
                   aria-selected={isActive}
                   className={cn(
-                    "relative h-2 rounded-full transition-all duration-300 after:absolute after:-inset-y-4 after:-inset-x-2 after:content-['']",
+                    "relative h-2 rounded-full transition-all duration-300 after:absolute after:-inset-x-2 after:-inset-y-4 after:content-['']",
                     isActive
                       ? "bg-blue-primary w-6"
                       : "w-2 bg-white/30 hover:bg-white/50",

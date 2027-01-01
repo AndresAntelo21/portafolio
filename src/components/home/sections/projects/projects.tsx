@@ -1,10 +1,5 @@
 import { SectionCollage } from "../shared/section-collage";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -18,6 +13,7 @@ import {
   PaginationLink,
 } from "@/components/ui/pagination";
 import { cn } from "@/lib/utils";
+import { ViewAllCard } from "../shared/view-all-card";
 
 interface ProjectsProps {
   className?: string;
@@ -46,9 +42,10 @@ export const Projects: React.FC<ProjectsProps> = ({ className }) => {
   }, [totalPages]);
 
   const visibleEntries = useMemo(() => {
+    if (!isStandalonePage) return HOME_PROJECT_ENTRIES.slice(0, 5);
     const start = (page - 1) * pageSize;
     return HOME_PROJECT_ENTRIES.slice(start, start + pageSize);
-  }, [page, pageSize]);
+  }, [isStandalonePage, page, pageSize]);
 
   const cardsTopRef = useRef<HTMLDivElement>(null);
 
@@ -96,10 +93,17 @@ export const Projects: React.FC<ProjectsProps> = ({ className }) => {
               <ProjectCard {...cardProps} className="h-full" />
             </motion.div>
           ))}
+          {!isStandalonePage && HOME_PROJECT_ENTRIES.length > 5 && (
+            <ViewAllCard
+              to="/projects"
+              label="View all projects"
+              image="/section-heroes/projects.webp"
+            />
+          )}
         </div>
       </div>
 
-      {totalPages > 1 ? (
+      {isStandalonePage && totalPages > 1 ? (
         <Pagination className="pt-4 lg:pt-6" aria-label="Projects pagination">
           <PaginationContent className="flex max-w-full flex-nowrap items-center justify-center gap-2 overflow-x-auto px-1 py-1 sm:gap-3 md:justify-center">
             <PaginationItem className="shrink-0">

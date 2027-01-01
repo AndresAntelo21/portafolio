@@ -44,7 +44,9 @@ export const SideProjects = () => {
   };
 
   return (
-    <div className={`font-poppins relative z-10 flex flex-col gap-5 pb-10 lg:gap-8 ${isStandalonePage ? "" : "pt-10"}`}>
+    <div
+      className={`font-poppins relative z-10 flex flex-col gap-5 pb-10 lg:gap-8 ${isStandalonePage ? "" : "pt-10"}`}
+    >
       <div className="flex flex-col gap-2">
         {isStandalonePage && <SectionCollage section="challenges" />}
         <SectionHeading className="relative z-10 text-left text-3xl font-bold">
@@ -56,7 +58,7 @@ export const SideProjects = () => {
         ref={cardsTopRef}
         className="scroll-mt-[calc(5rem+env(safe-area-inset-top,0px))] lg:scroll-mt-[calc(6rem+env(safe-area-inset-top,0px))]"
       >
-        {isStandalonePage || HOBBY_ITEMS.length === 1 ? (
+        {isStandalonePage ? (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
             {visibleSideProjects.map((hobby, index) => (
               <HobbyCard key={hobby.id} {...hobby} animationIndex={index} />

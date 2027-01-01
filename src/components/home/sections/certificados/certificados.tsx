@@ -47,7 +47,9 @@ export const Certificados = () => {
   };
 
   return (
-    <div className={`font-poppins relative z-10 flex flex-col gap-5 pb-10 lg:gap-8 ${isStandalonePage ? "" : "pt-10"}`}>
+    <div
+      className={`font-poppins relative z-10 flex flex-col gap-5 pb-10 lg:gap-8 ${isStandalonePage ? "" : "pt-10"}`}
+    >
       <div className="flex flex-col gap-2">
         {isStandalonePage && <SectionCollage section="certificates" />}
         <SectionHeading className="relative z-10 text-left text-3xl font-bold">
