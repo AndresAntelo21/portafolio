@@ -1,7 +1,7 @@
 ﻿import { SiFrontendmentor, SiGithub } from "react-icons/si";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
 
-const screenshot = "/hobbies-projects/frontend-mentor/weather-now/weather.webp";
+const screenshot = "/hobbies-projects/frontend-mentor/weather-now/weather-new.webp";
 
 export const weatherNowHobby: HobbyItem = {
   id: "weather-now",
@@ -25,8 +25,8 @@ export const weatherNowHobby: HobbyItem = {
     "Use a responsive interface with reduced-motion support.",
   ],
   coverSrc: screenshot,
-  coverAlt: "Weather Now showing the forecast for Hermosillo",
-  gallery: [[{ src: screenshot, alt: "Weather Now forecast for Hermosillo on desktop" }]],
+  coverAlt: "Weather Now showing the forecast for ?lamos",
+  gallery: [[{ src: screenshot, alt: "Weather Now forecast for ?lamos on desktop" }]],
   technologyStackId: "weather-now",
   period: "Dec 31, 2026",
   links: [
