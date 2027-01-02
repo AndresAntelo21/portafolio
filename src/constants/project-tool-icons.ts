@@ -35,8 +35,8 @@ export const PROJECT_TOOL_ICON_BY_TITLE: Record<string, string> = {
   "OpenAI API": "/tools/openai.svg",
   "WhatsApp API": "/tools/whatsapp.svg",
   Stripe: "/tools/stripe.svg",
-  Claude: "/tools/claude.svg",
-  "Gemini AI": "/tools/gemini.svg",
+  "Claude API": "/tools/claude.svg",
+  "Gemini API": "/tools/gemini.svg",
   "Android Studio": "/tools/android-studio.svg",
   "Digital Ocean": "/tools/digital-ocean.svg",
 };

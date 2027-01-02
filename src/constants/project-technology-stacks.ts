@@ -133,8 +133,8 @@ export const PROJECT_TECHNOLOGY_STACKS: Record<
     defineTechnology("OpenAI API", SiOpenai),
     defineTechnology("WhatsApp API", SiWhatsapp),
     defineTechnology("Stripe", SiStripe),
-    defineTechnology("Claude", SiClaude),
-    defineTechnology("Gemini AI", SiGooglegemini),
+    defineTechnology("Claude API", SiClaude),
+    defineTechnology("Gemini API", SiGooglegemini),
   ],
   easysales: [
     defineTechnology("Vue.js", IoLogoVue),
