@@ -1,21 +1,32 @@
 import type { IconType } from "react-icons";
 import { BiLogoPostgresql } from "react-icons/bi";
 import { DiAndroid, DiSqllite, DiSwift } from "react-icons/di";
-import { FaCss3Alt, FaHtml5, FaJs, FaNodeJs, FaPython, FaReact } from "react-icons/fa";
+import {
+  FaCss3Alt,
+  FaHtml5,
+  FaJs,
+  FaNodeJs,
+  FaPython,
+  FaReact,
+} from "react-icons/fa";
 import { FaDartLang, FaFlutter } from "react-icons/fa6";
 import { IoLogoVue } from "react-icons/io5";
 import { RiVercelFill } from "react-icons/ri";
 import {
   SiJupyter,
+  SiClaude,
+  SiGooglegemini,
   SiMysql,
   SiNestjs,
   SiNextdotjs,
   SiOpenai,
   SiPayloadcms,
+  SiStripe,
   SiReactrouter,
   SiTailwindcss,
   SiTypescript,
   SiVite,
+  SiWhatsapp,
 } from "react-icons/si";
 import { getProjectToolIconSrc } from "@/constants/project-tool-icons";
 
@@ -120,6 +131,10 @@ export const PROJECT_TECHNOLOGY_STACKS: Record<
     defineTechnology("Nest.js", SiNestjs),
     defineTechnology("PostgreSQL", BiLogoPostgresql),
     defineTechnology("OpenAI API", SiOpenai),
+    defineTechnology("WhatsApp API", SiWhatsapp),
+    defineTechnology("Stripe", SiStripe),
+    defineTechnology("Claude", SiClaude),
+    defineTechnology("Gemini AI", SiGooglegemini),
   ],
   easysales: [
     defineTechnology("Vue.js", IoLogoVue),
@@ -156,10 +171,14 @@ export function getProjectTechnologyStack(stackId: ProjectTechnologyStackId) {
 }
 
 export function getProjectTechnologyTitles(stackId: ProjectTechnologyStackId) {
-  return getProjectTechnologyStack(stackId).map((technology) => technology.title);
+  return getProjectTechnologyStack(stackId).map(
+    (technology) => technology.title,
+  );
 }
 
-export function getProjectDetailTechnologies(stackId: ProjectTechnologyStackId) {
+export function getProjectDetailTechnologies(
+  stackId: ProjectTechnologyStackId,
+) {
   return getProjectTechnologyStack(stackId).map(({ title, iconSrc }) => ({
     title,
     iconSrc,

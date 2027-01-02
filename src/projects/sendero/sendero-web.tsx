@@ -52,7 +52,7 @@ export const SenderoWeb = () => {
       technologies={getProjectDetailTechnologies("sendero")}
       period={
         <>
-          August 2025 - <span className="text-sendero">Present</span>
+          August 2025 - <span className="text-sendero">August 2026</span>
         </>
       }
       links={[{ href: "https://sendero-crm.com", label: "Visit site" }]}

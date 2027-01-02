@@ -2,7 +2,6 @@ import { CircleGrid } from "./frameworks-icons";
 
 export const Tools = () => {
   const images = [
-    "/tools/docker.svg",
     "/tools/react.svg",
     "/tools/vue.svg",
     "/tools/html.svg",
