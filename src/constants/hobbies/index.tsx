@@ -4,6 +4,7 @@ import { hangmanGameHobby } from "@/constants/hobbies/projects/hangman-game";
 import { moodTrackerHobby } from "@/constants/hobbies/projects/mood-tracker";
 import { urlShorteningApiLandingHobby } from "@/constants/hobbies/projects/url-shortening-api-landing";
 import { notesHobby } from "@/constants/hobbies/projects/note-taking-web-app";
+import { kanbanHobby } from "@/constants/hobbies/projects/kanban-task-management";
 import { audiophileHobby } from "@/constants/hobbies/projects/audiophile-ecommerce";
 import type { CSSProperties } from "react";
 import type { HobbyItem } from "@/constants/hobbies/hobby-types";
@@ -25,6 +26,7 @@ const levelOrder: Record<HobbyProjectLevel, number> = {
 };
 
 export const HOBBY_ITEMS: HobbyItem[] = [
+  kanbanHobby,
   devlinksHobby,
   hangmanGameHobby,
   moodTrackerHobby,
